@@ -23,12 +23,38 @@ body[data-project="gnss"] { --project-color: 222 165 101; --project-pattern: url
 .project-content .prose { position: relative; padding: 1.1rem; border-radius: 10px; background: color-mix(in srgb,var(--surface) 83%,transparent); }
 .project-content .prose > h2:first-child { margin-top: 0; }
 .project-content .case-sidebar { background: color-mix(in srgb,var(--surface-raised) 92%,transparent); border-top-color: rgb(var(--project-color)); }
-.hydrology-evidence { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.hydrology-hero-copy, .hydrology-evidence { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.hydrology-hero-copy { align-items: center; margin-bottom: clamp(1.5rem, 4vw, 2.6rem); }
+.project-hero .hydrology-hero-copy .lead { margin-top: 0; }
+.hydrology-evidence .prose > h2:first-child { margin-top: 0; }
+.hydrology-band { background: var(--surface); }
+.hydrology-visual { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.hydrology-visual > a { display: block; position: relative; border-radius: 11px 11px 0 0; cursor: zoom-in; }
+.hydrology-visual > a::after { content: 'View larger ↗'; position: absolute; top: .6rem; right: .6rem; padding: .2rem .55rem; border: 1px solid #7d8a91; border-radius: 5px; background: #111a20ed; color: #fff; font-size: .72rem; }
+.hydrology-visual img { width: 100%; border-radius: inherit; }
+.hydrology-visual figcaption { padding: .7rem 1rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+.hydrology-credit { margin-top: .3rem; font-size: .78rem; }
+.hydrology-models { display: grid; gap: 1rem; margin-block: 1.7rem .65rem; }
+.hydrology-models img { aspect-ratio: 6 / 5; object-fit: contain; background: #10191d; }
+.hydrology-models figcaption { color: var(--ink); font-weight: 650; }
+.hydrology-model-note { line-height: 1.5; }
+.hydrology-reading { margin-top: 1.6rem; }
+.hydrology-reading h3:first-child { margin-top: 0; }
+.hydrology-reading h3 + p { margin-top: .65rem; }
 .hydrology-comparison { margin: 0; }
+.hydrology-comparison caption { margin-bottom: .65rem; color: var(--ink); font-weight: 650; text-align: left; }
 .hydrology-comparison thead th { color: var(--ink); background: var(--surface-raised); }
 .hydrology-comparison th, .hydrology-comparison td { padding: .65rem .75rem; }
-@media screen and (min-width: 901px) {
-  .hydrology-evidence { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); }
+.hydrology-comparison figcaption { margin-top: .75rem; }
+.hydrology-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.hydrology-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .3rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-raised); }
+.hydrology-stats dt { color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.hydrology-stats dd { margin: 0; font: clamp(1.35rem, 3vw, 2.25rem)/1.18 var(--display); color: var(--accent); }
+@media (min-width: 721px) {
+  .hydrology-models { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 901px) {
+  .hydrology-hero-copy, .hydrology-evidence { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 }
 .hero::after { translate: 0 var(--parallax-y,0px); }
 .motion-toggle { flex: 0 0 auto; min-height: 44px; padding: .4rem .65rem; border: 1px solid #ffffff55; border-radius: 6px; background: transparent; color: white; font-size: .7rem; }

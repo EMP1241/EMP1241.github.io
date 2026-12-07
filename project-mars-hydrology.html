@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Brandon Santor’s GEOG 434 research paper compares 28 published studies to ask where the water that carved ancient Martian valleys came from.">
+  <meta name="description" content="Explore the Mars imagery, valley maps, and published simulations Brandon Santor compared to investigate where water came from on early Mars.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#500000">
   <title>Ancient Water on Mars · Brandon Santor</title>
   <script>try { const t = localStorage.getItem('portfolio-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; if (localStorage.getItem('portfolio-motion') === 'paused') document.documentElement.dataset.motion = 'paused'; } catch {}</script>
   <link rel="stylesheet" href="style.css?v=20261023-clarity">
-  <link rel="stylesheet" href="research.css?v=mars-hydrology">
+  <link rel="stylesheet" href="research.css?v=mars-hydrology-illustrated">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://emp1241.github.io/project-mars-hydrology.html">
   <script src="site.js" defer></script>
+  <script src="gallery.js?v=20261102-captions" defer></script>
   <script src="motion.js?v=20261023-clarity" defer></script>
 </head>
 <body id="top" data-page="project-mars-hydrology.html" data-project="mars">
@@ -35,50 +36,162 @@
   <section class="project-hero" aria-labelledby="hydrology-title">
     <div class="wrap">
       <nav class="breadcrumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span aria-hidden="true"> / </span><span aria-current="page">Ancient Water on Mars</span></nav>
-      <p class="eyebrow">Planetary hydrology · GEOG 434 research paper</p>
-      <h1 id="hydrology-title">Where did the water that carved Mars’s valleys come from?</h1>
-      <p class="lead">I compared 28 published studies to see which features of the valleys could distinguish rain, meltwater, and groundwater. Understanding those sources helps explain the conditions that allowed streams to flow on early Mars.</p>
-      <div class="actions"><a class="button" href="assets/documents/mars-hydrology-geog434.pdf">Read the GEOG 434 paper (PDF)</a></div>
+      <div class="hydrology-hero-copy">
+        <div>
+          <p class="eyebrow">Ancient Water on Mars · GEOG 434 research</p>
+          <h1 id="hydrology-title">What fed the rivers of ancient Mars?</h1>
+        </div>
+        <div>
+          <p class="lead">I compared 28 published studies to see whether these valleys were fed by rain, melting ice, or groundwater. The answer helps explain the kind of climate that allowed water to flow on early Mars.</p>
+          <div class="actions"><a class="button" href="assets/documents/mars-hydrology-geog434.pdf">Read my research paper (PDF)</a><a class="text-link" href="#compare-evidence">See the evidence ↓</a></div>
+        </div>
+      </div>
+      <div data-image-set data-gallery-title="Mars Express · Ancient valley network">
+        <figure class="hydrology-visual" data-image-frame>
+          <a href="assets/mars-hydrology/mars-express-valleys.webp" data-lightbox aria-label="Enlarge the Mars Express orbital photograph">
+            <img src="assets/mars-hydrology/mars-express-valleys.webp" width="1660" height="610" alt="Orbital view of Mars east of Huygens crater. A branching network of dry valleys crosses the cratered plain." fetchpriority="high" decoding="async">
+          </a>
+          <figcaption>
+            <p>Dry valleys branch across the Martian highlands east of Huygens crater. Mars Express captured this view from orbit.</p>
+            <p class="hydrology-credit"><a href="https://www.esa.int/media/dried-out-river-valley-network-on-mars">ESA/DLR/FU Berlin</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a></p>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <nav class="section-nav" aria-label="Page sections">
-    <div class="wrap"><a href="#compare-evidence">Evidence</a><a href="#groundwater">Groundwater</a><a href="#findings">Conclusion</a></div>
+    <div class="wrap"><a href="#compare-evidence">Valley shapes</a><a href="#parana-models">Rain and ice</a><a href="#regional-evidence">Other regions</a><a href="#lake-floods">Lake floods</a><a href="#findings">Conclusion</a></div>
   </nav>
 
-  <section class="section project-content" aria-labelledby="compare-evidence">
-    <div class="wrap case-layout hydrology-evidence">
-      <div class="prose">
-        <h2 id="compare-evidence">How I compared the evidence</h2>
-        <p>I looked at where valleys began, how their branches joined, and how closely published simulations matched the mapped terrain. I also checked which studies used the same maps or model settings, because those shared inputs can affect how much weight to give their agreement.</p>
-        <p>At Parana Valles, researchers chose the stage of each simulation that best matched the average depth of the observed valleys. I treated that depth match as part of how they set up the comparison. I then looked at whether the other features they measured could distinguish rain from melting ice. The simulations still produced similar networks at Parana.</p>
+  <section class="section wrap hydrology-evidence" aria-labelledby="compare-evidence">
+    <div class="prose">
+      <h2 id="compare-evidence">I started with the shape of the valleys</h2>
+      <p>I gathered 56 papers and selected 28 peer-reviewed studies. I built a table comparing what each proposed source could explain. I looked at where valleys began, how their branches joined, and whether the water could carry away sand or gravel. When studies used the same map or erosion settings, I traced that connection before weighing their agreement. <a href="assets/documents/mars-hydrology-geog434.pdf#page=9">See my evidence table (PDF)</a></p>
+      <p>In my presentation, I traced several branches on the Mars Express image to show how two valleys come together. Narrow forks were common in the published Mars maps. That pattern supports water running downhill over the surface, which can happen after rain or when ice melts. <a href="https://doi.org/10.1126/sciadv.aar6692">Seybold et al. (2018)</a></p>
+    </div>
+    <div data-image-set data-gallery-title="Valley branches traced for the class presentation">
+      <figure class="hydrology-visual" data-image-frame>
+        <a href="assets/mars-hydrology/valley-branches-annotated.png" data-lightbox aria-label="Enlarge the annotated valley junction">
+          <img src="assets/mars-hydrology/valley-branches-annotated.png" width="562" height="404" alt="Teal traces follow several dry valleys. A white arrow points to a narrow fork where two branches meet." loading="lazy" decoding="async">
+        </a>
+        <figcaption>
+          <p>The arrow points to a valley junction I highlighted in my presentation.</p>
+          <p class="hydrology-credit">Cropped and annotated from <a href="https://www.esa.int/media/dried-out-river-valley-network-on-mars">ESA/DLR/FU Berlin imagery</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a></p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section hydrology-band" aria-labelledby="parana-models">
+    <div class="wrap">
+      <div class="hydrology-evidence">
+        <h2 id="parana-models">Could rain and melting ice leave the same valleys?</h2>
+        <p>I focused on Parana Valles because several teams studied the same terrain. I compared the valleys mapped from orbit with published simulations in which water came from rain or melted off a retreating ice sheet.</p>
       </div>
+      <div class="hydrology-models" data-image-set data-gallery-title="Three views of the same terrain at Parana Valles" role="group" aria-label="Mapped and simulated valleys at Parana Valles">
+        <figure class="hydrology-visual" data-image-frame>
+          <a href="assets/mars-hydrology/parana-mapped.jpg" data-lightbox aria-label="Enlarge the mapped valleys at Parana Valles">
+            <img src="assets/mars-hydrology/parana-mapped.jpg" width="694" height="588" alt="Observed Parana terrain with branching valleys traced in black around a double-lobed crater." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Mapped from orbit</figcaption>
+        </figure>
+        <figure class="hydrology-visual" data-image-frame>
+          <a href="assets/mars-hydrology/parana-rainfall.jpg" data-lightbox aria-label="Enlarge the simulated rainfall at Parana Valles">
+            <img src="assets/mars-hydrology/parana-rainfall.jpg" width="656" height="549" alt="Simulated uniform rainfall produces branching valleys to the right of the same crater." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Simulated rainfall</figcaption>
+        </figure>
+        <figure class="hydrology-visual" data-image-frame>
+          <a href="assets/mars-hydrology/parana-melting-ice.jpg" data-lightbox aria-label="Enlarge the simulated ice melt at Parana Valles">
+            <img src="assets/mars-hydrology/parana-melting-ice.jpg" width="656" height="549" alt="Simulated meltwater from a retreating ice edge also produces branching valleys around the crater." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Simulated melt from a retreating ice edge</figcaption>
+        </figure>
+      </div>
+      <p class="small hydrology-model-note">Look just to the right of the same double-lobed crater in each panel. Black lines show valleys and color shows elevation. <a href="assets/mars-hydrology/parana-published-comparison.jpg">Full figure and elevation key</a> · Cropped from Fig. 17, <a href="https://doi.org/10.1029/2025JE009478">Karpenko et al. (2026)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      <div class="hydrology-evidence hydrology-reading">
+        <div class="prose">
+          <h3>Looking past valley depth</h3>
+          <p>Each simulation carved valleys over time. The researchers picked the stage that came closest to the real valleys in average depth. I looked at other measurements, such as the angles where valleys meet, to see whether either source stood out. Rain and melting ice still gave similar results at Parana.</p>
+        </div>
+        <div class="prose">
+          <h3>What the crater rims showed</h3>
+          <p>An earlier study simulated repeated floods with time for crater lakes to evaporate. That reproduced a detail visible on Mars. Some rims were cut through while others stayed intact. The later study reused the earlier study’s erosion settings, a link I accounted for when weighing their results. <a href="https://doi.org/10.1029/2008JE003122">Barnhart et al. (2009)</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap hydrology-evidence" aria-labelledby="regional-evidence">
+    <div class="prose">
+      <h2 id="regional-evidence">The closest match changed from place to place</h2>
+      <p>I compared Parana with two other regions in the same study. Meltwater came closest at Warrego Valles, while rainfall came closest at Terra Cimmeria. The runs still had some overlap, so I treated each closest match as a clue about that place.</p>
+      <p id="groundwater">At Huygens crater, I looked at where the valleys began. Several valleys on the eastern rim start at steep walls at roughly the same elevation. The researchers suggested that groundwater may have seeped out at that height. They interpreted branching valleys to the north and west as signs of runoff fed by rain. <a href="https://doi.org/10.1016/j.icarus.2021.114789">Shi et al. (2022)</a></p>
+    </div>
+    <div>
       <figure class="project-figure hydrology-comparison">
         <table>
-          <caption class="visually-hidden">Comparison of published valley simulations at three locations</caption>
-          <thead><tr><th scope="col">Study area</th><th scope="col">How the simulations compared</th></tr></thead>
+          <caption>How the published simulations compared</caption>
+          <thead><tr><th scope="col">Study area</th><th scope="col">Closest to the mapped valleys</th></tr></thead>
           <tbody>
             <tr><th scope="row">Parana Valles</th><td>Rain and meltwater from a retreating ice edge produced similar valley networks.</td></tr>
             <tr><th scope="row">Warrego Valles</th><td>Meltwater from a retreating ice edge gave the closest match in the combined comparison.</td></tr>
             <tr><th scope="row">Terra Cimmeria</th><td>Evenly distributed rainfall gave the closest match in the combined comparison.</td></tr>
           </tbody>
         </table>
-        <figcaption class="small">I summarized results from six measurements of valley shape and structure reported by <a href="https://doi.org/10.1029/2025JE009478">Karpenko et al. (2026)</a>.</figcaption>
+        <figcaption class="small">My summary of the combined comparison of six valley measurements. <a href="https://doi.org/10.1029/2025JE009478">Karpenko et al. (2026)</a></figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section wrap split" aria-labelledby="groundwater">
-    <div><h2 id="groundwater">Where groundwater fits</h2></div>
+  <section class="section hydrology-band" aria-labelledby="lake-floods">
+    <div class="wrap hydrology-evidence">
+      <div class="prose">
+        <h2 id="lake-floods">How an overflowing lake cut a canyon</h2>
+        <p>Loire Vallis is a canyon that carried floodwater out of a former lake in Parana Basin. Across Mars, Goudge and colleagues found that relatively short lake outlets accounted for a large share of the material removed by flowing water. <a href="https://doi.org/10.1038/s41586-021-03860-1">Goudge et al. (2021)</a></p>
+        <dl class="hydrology-stats" aria-label="Lake outlet canyons in the Mars-wide survey">
+          <div><dt>Of mapped valley length</dt><dd>About 3%</dd></div>
+          <div><dt>Of the volume eroded</dt><dd>At least 24%</dd></div>
+        </dl>
+        <p>I used that result to explain how much erosion could happen as a lake emptied. The source of the water that filled it is a separate question, which I looked at through clues like the branching valleys feeding the basin.</p>
+      </div>
+      <div data-image-set data-gallery-title="The former lake and outlet at Parana Basin">
+        <figure class="hydrology-visual" data-image-frame>
+          <a href="assets/mars-hydrology/loire-vallis-lake-outlet.jpg" data-lightbox aria-label="Enlarge the Parana Basin and Loire Vallis elevation image">
+            <img src="assets/mars-hydrology/loire-vallis-lake-outlet.jpg" width="3100" height="2286" alt="Color-coded elevation of a broad former lake bed. A winding outlet canyon cuts through the rim toward the upper left." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Loire Vallis cuts through the rim of the former crater lake at upper left. Blue and purple show lower ground. <a href="https://www.eurekalert.org/multimedia/801640">Image by Goudge et al. (2021)</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap hydrology-evidence" aria-labelledby="river-ridges">
     <div class="prose">
-      <p>I also compared the published descriptions of different parts of Huygens crater. The researchers interpreted branching valleys on the northern and western rim as signs of runoff from rain. Several valleys on the eastern rim begin at steep walls near the same elevation. The authors suggested that groundwater may have seeped out there. <a href="https://doi.org/10.1016/j.icarus.2021.114789">Shi et al. (2022)</a></p>
+      <h2 id="river-ridges">Some rivers left ridges</h2>
+      <p>In Noachis Terra, I looked at a study that mapped winding ridges interpreted as sediment left by ancient rivers. When softer ground around a river deposit wears away, the old river course can be left standing above it. Those ridges preserve evidence of water in a region with few deeply cut valleys.</p>
+      <p>The authors found river deposits widely distributed across the region and favored precipitation as a source. I used this as a different kind of evidence from the valley shapes. It helps explain how broadly water reached the land. <a href="https://doi.org/10.1029/2025JE009378">Losekoot et al. (2025)</a></p>
+    </div>
+    <div data-image-set data-gallery-title="Ancient river deposits in Noachis Terra">
+      <figure class="hydrology-visual" data-image-frame>
+        <a href="assets/mars-hydrology/noachis-terra-river-ridges.png" data-lightbox aria-label="Enlarge the orbital image of river ridges at Noachis Terra">
+          <img src="assets/mars-hydrology/noachis-terra-river-ridges.png" width="876" height="831" alt="Orbital mosaic of raised, winding deposits. Arrows highlight bends, channels that split and rejoin, and possible material deposited outside a channel." loading="lazy" decoding="async">
+        </a>
+        <figcaption>
+          <p>Bends and branches of ancient river courses stand above the surrounding ground.</p>
+          <p class="hydrology-credit">Cropped from Fig. 3a, <a href="https://doi.org/10.1029/2025JE009378">Losekoot et al. (2025)</a> · NASA/JPL/MSSS/The Murray Lab · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="section wrap split" aria-labelledby="findings">
     <div><h2 id="findings">What I concluded</h2></div>
     <div class="prose">
-      <p>The evidence supports repeated surface runoff at Parana. The closest model matches varied by location. I could make a stronger case for how water moved through these landscapes than for which water source dominated across Mars.</p>
+      <p>The studies make a strong case for repeated surface runoff at Parana. Across the places I compared, valleys and ridges tell us where water travelled and what it eroded or left behind. The original source is harder to pin down, and the best explanation can vary by site.</p>
+      <p>I proposed a more direct test in the paper. Find the banks of an old stream inside one of Parana’s larger valleys. Use the channel’s width and slope, along with estimates of water depth and grain size, to work out the flow needed to move the sediment. Then compare that with what a storm or a thaw could supply.</p>
+      <a class="text-link" href="assets/documents/mars-hydrology-geog434.pdf#page=15">Read the proposed tests in my paper (PDF) →</a>
     </div>
   </section>
 
