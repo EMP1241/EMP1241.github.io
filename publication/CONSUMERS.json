@@ -30,7 +30,8 @@
       "required": {
         "nwsw.comparison.start": 1,
         "nwsw.comparison.end": 1,
-        "nwsw.report.pages": 1
+        "nwsw.report.pages": 1,
+        "nwsw.summary.pages": 1
       }
     },
     {

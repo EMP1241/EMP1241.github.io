@@ -23,6 +23,13 @@ body[data-project="gnss"] { --project-color: 222 165 101; --project-pattern: url
 .project-content .prose { position: relative; padding: 1.1rem; border-radius: 10px; background: color-mix(in srgb,var(--surface) 83%,transparent); }
 .project-content .prose > h2:first-child { margin-top: 0; }
 .project-content .case-sidebar { background: color-mix(in srgb,var(--surface-raised) 92%,transparent); border-top-color: rgb(var(--project-color)); }
+.hydrology-evidence { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+.hydrology-comparison { margin: 0; }
+.hydrology-comparison thead th { color: var(--ink); background: var(--surface-raised); }
+.hydrology-comparison th, .hydrology-comparison td { padding: .65rem .75rem; }
+@media screen and (min-width: 901px) {
+  .hydrology-evidence { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); }
+}
 .hero::after { translate: 0 var(--parallax-y,0px); }
 .motion-toggle { flex: 0 0 auto; min-height: 44px; padding: .4rem .65rem; border: 1px solid #ffffff55; border-radius: 6px; background: transparent; color: white; font-size: .7rem; }
 .motion-toggle:hover { border-color: #fff; }
