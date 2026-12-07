@@ -1,0 +1,34 @@
+body[data-project="studio-architect"] { --project-color: 223 160 99; --project-pattern: url('assets/motifs/architecture.svg'); }
+.sa-lockup { display: flex; align-items: center; gap: .65rem; margin-left: -.4rem; }
+.sa-lockup img { width: clamp(65px, 8vw, 108px); flex: 0 0 auto; }
+.sa-lockup h1 { font: 650 clamp(2.1rem, 4.5vw, 4.3rem)/1 "Bahnschrift", "Segoe UI", sans-serif; letter-spacing: -.05em; }
+.sa-lockup h1 span { display: block; margin-bottom: .32em; color: var(--accent); font-size: .29em; letter-spacing: .23em; text-transform: uppercase; }
+.sa-details .layout { display: grid; gap: clamp(1.35rem, 4vw, 3.5rem); align-items: start; }
+.sa-details .band { background: var(--surface); }
+.sa-details .prose h2:first-child { margin-top: 0; }
+.sa-details .reporting, .sa-details .learning, .sa-details .test-excerpt, .sa-details .coverage article {
+  min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+}
+.sa-details figcaption { margin-top: .75rem; color: var(--muted); font-size: .85rem; }
+.sa-details .report-chain { display: grid; justify-items: center; gap: .55rem; margin-block: .8rem; }
+.sa-details .report-node { display: grid; gap: .15rem; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-raised); }
+.sa-details .report-chain .report-node { width: min(100%, 340px); text-align: center; }
+.sa-details .report-node span { color: var(--muted); font-size: .78rem; }
+.sa-details .owner { border-color: var(--accent); }
+.sa-details .report-work, .sa-details .coverage { display: grid; gap: .65rem; }
+.sa-details .report-work { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sa-details .coverage { margin-block: 1rem; }
+.sa-details .coverage h3, .sa-details .test-excerpt h3 { margin-bottom: .6rem; }
+.sa-details .test-excerpt p { display: flex; justify-content: space-between; gap: .7rem; padding-block: .55rem; border-top: 1px solid var(--line); }
+.sa-details .learning table { margin-top: .5rem; font-size: .8rem; }
+.sa-details .learning thead th { background: var(--surface-raised); color: var(--ink); }
+.sa-details .learning td, .sa-details .learning th { padding: .45rem .35rem; }
+.sa-details .learning td { color: var(--ink); }
+.sa-details .papers { padding-left: 1.25rem; }
+.sa-details .papers li + li { margin-top: .75rem; }
+@media (min-width: 880px) {
+  .sa-details .layout, .sa-details .coverage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .sa-details .report-work { grid-template-columns: 1fr; }
+}
