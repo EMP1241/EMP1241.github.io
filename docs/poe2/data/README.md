@@ -1,6 +1,6 @@
 # Numerical property intake — King of Casuals
 
-The patch ledger in index.html remains the authoritative list of patch changes and stable deep links. Numerical profiles are separate, versioned JSON bundles fetched only when a player opens a numerical drawer. The inline NUMERIC_DETAILS manifest is a small index, not a second patch ledger.
+The patch ledger in index.html remains the authoritative list of patch changes and stable deep links. Numerical profiles are stored in reviewed, versioned JSON bundles. The Pages build emits one compact public file per profile, and a numerical drawer fetches only its own file. A raw checkout can still use the canonical bundle directly. Never commit the generated profile assets. The inline NUMERIC_DETAILS manifest is a small index, not a second patch ledger.
 
 **Do not create new patch records simply because gem data becomes available.** Name-only announcements remain pending until the relevant full properties are reviewed. A partial patch-note profile does not constitute full gem coverage. New disclosures with no verified historical value use state newly_disclosed, previous null. No interpolation, estimated DPS, or automatic verdicts.
 

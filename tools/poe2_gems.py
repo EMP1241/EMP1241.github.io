@@ -263,6 +263,44 @@ def self_test():
     print("PASS: reject unmatched IDs, wrong entity, unsupported completeness, duplicate and invalid stats")
 
 
+PROFILE_FLAG = "const NUMERIC_PROFILE_ASSETS = false;"
+PROFILE_ASSET_DIRECTORY = Path("data/gem-profile-assets")
+SAFE_PROFILE_ID = re.compile(r"[a-z0-9][a-z0-9-]*", re.ASCII)
+
+
+def emit_public_profiles(root):
+    """Build independently fetchable profiles in the disposable Pages artifact."""
+    root = Path(root)
+    index = root / "index.html"
+    html = index.read_text(encoding="utf-8")
+    require(html.count(PROFILE_FLAG) == 1, "Missing or repeated profile asset marker")
+    _, entries, manifest, _ = ledger_and_manifest(html)
+    dest = root / PROFILE_ASSET_DIRECTORY
+    require(not dest.exists(), "Profile assets must be generated, not source files")
+    count = 0
+    for ver, spec in manifest.items():
+        require(VERSION.fullmatch(ver) and spec["file"] == f"data/gem-details-{ver}.json",
+                "Unexpected numerical bundle path")
+        bundle = parse((root / spec["file"]).read_text(encoding="utf-8"))
+        validate_bundle(bundle, ver, entries)
+        require(bundle["revision"] == spec["revision"]
+                and spec["records"] == {k: r["coverage"] for k, r in bundle["records"].items()},
+                "Cannot publish a mismatched profile manifest")
+        folder = dest / ver
+        folder.mkdir(parents=True)
+        for entry_id, record in bundle["records"].items():
+            require(SAFE_PROFILE_ID.fullmatch(entry_id), "Not a safe profile filename")
+            data = {"schema_version": 1, "version": ver, "revision": bundle["revision"],
+                    "id": entry_id, "record": record}
+            (folder / f"{entry_id}.json").write_text(
+                json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n",
+                encoding="utf-8")
+            count += 1
+    index.write_text(html.replace(PROFILE_FLAG, PROFILE_FLAG.replace("false", "true"), 1),
+                     encoding="utf-8")
+    print(f"PASS: {count} independently fetchable game profiles generated")
+
+
 def stress_test():
     """Exercise the real merge path on a disposable copy, never on live data."""
     import contextlib
@@ -311,6 +349,20 @@ def stress_test():
         with patch.multiple(__name__, ROOT=root, INDEX=index), contextlib.redirect_stdout(io.StringIO()):
             merge(batch)
             first = parse(target.read_text(encoding="utf-8"))
+            stage = root / "staging"
+            stage.mkdir()
+            (stage / "index.html").write_bytes(index.read_bytes())
+            (stage / "data").mkdir()
+            (stage / "data" / target.name).write_bytes(target.read_bytes())
+            emit_public_profiles(stage)
+            generated = list((stage / PROFILE_ASSET_DIRECTORY / ver).glob("*.json"))
+            one = parse((stage / PROFILE_ASSET_DIRECTORY / ver / f"{sample}.json").read_text(encoding="utf-8"))
+            verify(len(generated) == len(records) and one["record"] == first["records"][sample]
+                   and one["revision"] == first["revision"] and one["id"] == sample,
+                   "Published profile assets do not match the canonical bundle")
+            verify("const NUMERIC_PROFILE_ASSETS = true;" in (stage / "index.html").read_text()
+                   and PROFILE_FLAG in index.read_text(encoding="utf-8"),
+                   "Profile serving must only be enabled in the published artifact")
             verify(len(first["records"]) == len(records), "Batch lost or duplicated profiles")
             verify(LEDGER.search(index.read_text(encoding="utf-8"))[1] == LEDGER.search(html)[1],
                    "Numerical batch edited the patch ledger")

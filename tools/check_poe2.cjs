@@ -42,3 +42,23 @@ if(pending.length)assert.match(call('renderGemDetails',pending.find(e=>!call('nu
 const future={id:'future-test',ver:'1.1.0',entity:'Synthetic fixture only',cat:'Skills',source_status:'Checked fixture',verdict:'NEW',delta:'Introduced in 1.1.0',detail:'Fixture'};
 assert.equal(call('numericCoverage',future),'');
 console.log('PASS: guide JS syntax, 7 pages, pagination 25, stable IDs, pending and numerical filters, '+checked+' linked profiles, exact level filtering, numeric formatting and future-version fallback.');
+
+(async function publicationFetchesOnlyTheSelectedProfile(){
+ const [ver,spec]=Object.entries(manifest)[0]||[];
+ if(!spec)return;
+ const bundle=JSON.parse(fs.readFileSync(path.join(root,spec.file),'utf8'));
+ const [id,record]=Object.entries(bundle.records)[0]||[];
+ if(!record)return;
+ const calls=[];
+ let mismatched=true;
+ const delivery=vm.createContext({NUMERIC_PROFILE_ASSETS:true,DATA:data,NUMERIC_DETAILS:manifest,
+  fetch:async url=>{calls.push(url);return {ok:true,json:async()=>({schema_version:1,
+   version:ver,revision:spec.revision,id:mismatched?'incorrect-id':id,record})};}});
+ vm.runInContext(esc+coverage+numerical,delivery);
+ await assert.rejects(delivery.loadNumericProfile(ver,id),/Mismatched profile asset/);
+ mismatched=false;
+ assert.deepEqual(await delivery.loadNumericProfile(ver,id),record);
+ assert.deepEqual(await delivery.loadNumericProfile(ver,id),record);
+ assert.deepEqual(calls,Array(2).fill('./data/gem-profile-assets/'+ver+'/'+id+'.json?rev='+spec.revision));
+ console.log('PASS: published drawers load one profile, reject mismatches and retry/cache correctly.');
+})().catch(err=>{ console.error(err);process.exitCode=1; });
