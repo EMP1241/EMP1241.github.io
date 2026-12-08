@@ -5,11 +5,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const { gzipSync } = require('node:zlib');
-if (process.argv.length !== 3) throw Error('Usage: node tools/estimate_poe2_home_bootstrap.cjs docs/poe2/index.html');
+const compatible=process.argv[3]==='--compatible';
+if (process.argv.length !== (compatible?4:3)) throw Error('Usage: node tools/estimate_poe2_home_bootstrap.cjs docs/poe2/index.html [--compatible]');
 const html = fs.readFileSync(process.argv[2], 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 if (!script || !script.includes('// Boot Everything')) throw Error('Expected the regular inline guide');
-const ctx = vm.createContext({document:{addEventListener(){}},window:{addEventListener(){}}});
+const ctx = vm.createContext({document:{addEventListener(){}},window:{addEventListener(){}},compatible});
 new vm.Script(script.split('// Boot Everything')[0]).runInContext(ctx);
 const result = vm.runInContext('(' + function() {
   const current = getFullReleasePatches()[0];
@@ -38,8 +39,9 @@ const result = vm.runInContext('(' + function() {
     amendment:newest?{ver:newest.ver,date:newest.notes_revision.date,count:revisions.filter(e=>e.ver===newest.ver&&e.notes_revision.date===newest.notes_revision.date).length}:null,
     highlights:highlightsById,
     starters:planOptions().map(({id,name,casual})=>({id,name,casual})),
-    // Conservative: keep the existing verified inline-link candidates.
-    reference_names:Object.fromEntries(Object.entries(DATA.reference_names).filter(([,r])=>['verified','family'].includes(r.kind))),
+    ...(compatible?{classes:DATA.classes,untouched:DATA.untouched,routes:Object.fromEntries(DATA.entries.map(e=>[e.id,findPageForEntry(e.id)])),aliases:DATA.entry_aliases,withdrawn:DATA.withdrawn_entries}:{}),
+    // Include all candidate names in compatibility mode to preserve matcher precedence.
+    reference_names:compatible?DATA.reference_names:Object.fromEntries(Object.entries(DATA.reference_names).filter(([,r])=>['verified','family'].includes(r.kind))),
     updated:DATA.patch_tracker_updated
   });
 } + ')()',ctx);
@@ -49,6 +51,7 @@ const prior=JSON.parse(data);
 assert.equal(model.all.records,prior.entries.length);
 assert.ok(model.starters.length>0 && model.highlights.length<=8);
 assert.equal(model.latest.records,Object.values(model.cover[model.current]).reduce((a,b)=>a+b,0));
+if(compatible)assert.equal(Object.keys(model.routes).length,prior.entries.length);
 const metric=x=>({raw:Buffer.byteLength(x),gzip:gzipSync(x).length});
 console.log(JSON.stringify({fullLedgerData:metric(data),projectedBootstrap:metric(result),
   records:model.all.records, latest:model.latest, amendments:model.amendment, highlights:model.highlights.length, starters:model.starters.length,
