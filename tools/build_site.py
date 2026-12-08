@@ -1,6 +1,7 @@
 """Validate the publication, then prepare an allowlisted static Pages artifact."""
 from pathlib import Path
 import argparse,os,shutil,subprocess,sys,tempfile
+from poe2_gems import emit_public_profiles
 ROOT=Path(__file__).resolve().parents[1]
 def build(output):
     output=Path(output).resolve()
@@ -17,6 +18,7 @@ def build(output):
         staging=Path(tmp)/'site';staging.mkdir()
         for p in sources:
             dest=staging/p.relative_to(ROOT);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)
+        emit_public_profiles(staging/'docs/poe2')
         (staging/'.nojekyll').write_bytes(b'')
         os.rename(staging,output)
     print(f'PASS: validated static site, {len(sources)} files, {output}')
