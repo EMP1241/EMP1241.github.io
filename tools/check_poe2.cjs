@@ -1,0 +1,44 @@
+// Dependency-free guide-specific syntax and numerical regression checks.
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.join(__dirname,'../docs/poe2'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
+assert.equal(scripts.length,1);
+const code=scripts[0][1];new vm.Script(code,{filename:'poe2/index.html'});
+const data=JSON.parse(code.match(/^const DATA = (\{.*\});$/m)[1]),manifest=JSON.parse(code.match(/^const NUMERIC_DETAILS = (\{.*\});$/m)[1]);
+assert.equal(new Set(data.entries.map(e=>e.id)).size,data.entries.length);
+assert.equal((code.match(/\{ id: '[^']+',\s+label:/g)||[]).length,7);
+assert.match(code,/const ROW_LIMIT=25;/);
+assert.match(code,/sourceFilter==='PENDING'&&!isPendingProperties\(e\)/);
+assert.match(code,/sourceFilter==='NUMERIC'&&!numericCoverage\(e\)/);
+assert.match(code,/renderGemDetails\(r\)/);
+assert.match(code,/function jumpToEntry\(entryId\)/);
+const esc=code.slice(code.indexOf('function esc(s)'),code.indexOf('const REFERENCE_KIND_LABELS'));
+const coverage=code.slice(code.indexOf('function isChecked(e)'),code.indexOf('function initCasualGuide()'));
+const numerical=code.slice(code.indexOf('const numericBundleCache'),code.indexOf('function renderEntryTitle(r)'));
+const ctx=vm.createContext({DATA:data,NUMERIC_DETAILS:manifest});
+vm.runInContext(esc+coverage+numerical,ctx);
+const call=(name,...args)=>ctx[name](...args);
+const pending=data.entries.filter(e=>call('isPendingProperties',e));
+assert.equal(pending.length,data.entries.filter(e=>call('wasNameOnly',e)&&manifest[e.ver]?.records?.[e.id]!=='complete').length);
+const entries=new Map(data.entries.map(e=>[e.id,e]));
+let checked=0;
+for(const [version,spec] of Object.entries(manifest)){
+ const bundle=JSON.parse(fs.readFileSync(path.join(root,spec.file),'utf8'));
+ assert.equal(bundle.version,version);assert.equal(bundle.revision,spec.revision);
+ for(const [id,r] of Object.entries(bundle.records)){
+  assert.equal(r.entity,entries.get(id).entity);
+  assert.equal(call('numericCoverage',entries.get(id)),r.coverage);
+  assert.match(call('renderGemDetails',entries.get(id)),/ontoggle="if\(this.open\)loadGemDetails\(this\)"/);
+  assert.match(call('gemStatTable',r),/Property|No exact/);
+  for(const l of call('gemLevels',r))assert.ok(call('visibleGemStats',r,String(l)).every(s=>s.level===null||s.level===l));
+  checked++;
+ }
+}
+assert.equal(call('formatGemValue',[2,39],'damage','base'),'2–39 damage');
+assert.equal(call('formatGemValue',35,'%','more'),'35% more');
+assert.equal(call('formatGemValue',null,'%','more'),'Not supplied');
+assert.ok(call('formatGemValue',0,'number','flat')==='0');
+if(pending.length)assert.match(call('renderGemDetails',pending.find(e=>!call('numericCoverage',e))||pending[0]),/pending|Numerical details/);
+const future={id:'future-test',ver:'1.1.0',entity:'Synthetic fixture only',cat:'Skills',source_status:'Checked fixture',verdict:'NEW',delta:'Introduced in 1.1.0',detail:'Fixture'};
+assert.equal(call('numericCoverage',future),'');
+console.log('PASS: guide JS syntax, 7 pages, pagination 25, stable IDs, pending and numerical filters, '+checked+' linked profiles, exact level filtering, numeric formatting and future-version fallback.');

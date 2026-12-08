@@ -28,6 +28,9 @@ jobs:
           node --check workflow.js
           node --check motion.js
           node tools/check_gallery.cjs
+      - run: |
+          python -B tools/poe2_gems.py --check
+          node tools/check_poe2.cjs
       - run: python tools/build_site.py --output _site
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         if: github.event_name != 'pull_request'
