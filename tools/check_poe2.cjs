@@ -67,7 +67,7 @@ console.log('PASS: guide JS syntax, 7 pages, pagination 25, stable IDs, pending 
  const transient=loader(spec.revision,good,n=>n===1?503:good);
  assert.equal(transient.calls.length,0);
  await assert.rejects(transient.load(),/HTTP 503/);
- assert.deepEqual(await Promise.all([transient.load(),transient.load()]),[record,record]);
+ assert.deepEqual(JSON.parse(JSON.stringify(await Promise.all([transient.load(),transient.load()]))),[record,record]);
  assert.equal(transient.calls.length,2);
  assert.equal(transient.calls[0],'./data/gem-profile-assets/'+ver+'/r'+spec.revision+'/'+id+'.'+hash(good)+'.json');
  const stale=loader(spec.revision,good,()=>404);
@@ -79,7 +79,7 @@ console.log('PASS: guide JS syntax, 7 pages, pagination 25, stable IDs, pending 
  const changed=loader(spec.revision,good,()=>future);
  await assert.rejects(changed.load(),/Profile digest mismatch/);
  const fresh=loader(spec.revision+1,future,()=>future);
- assert.deepEqual(await fresh.load(),record);
+ assert.deepEqual(JSON.parse(JSON.stringify(await fresh.load())),record);
  assert.notEqual(fresh.calls[0],stale.calls[0]);
  const impostor=envelope(spec.revision,{record:{...record,entity:'Wrong entity'}});
  const nested=loader(spec.revision,impostor,()=>impostor);
