@@ -96,3 +96,18 @@ assert.match(code, /Exact database link pending verification/);
 assert.doesNotMatch(code, /candidates\.map\(r=>entityAnchor/);
 assert.match(code, /r\.kind==='verified'&&r\.name===entry\.entity/);
 console.log('PASS: sample drawers have exact verified PoE2DB destinations; guessed catalogue links are not clickable.');
+
+const namedCopy = code.slice(code.indexOf('function esc(s)'),code.indexOf('// Versioned, on-demand'));
+const literalNames = ['Future Gem (Test)', 'Arc + Lightning', 'Future Gem.Name', "Rogue's Mark"];
+const literalRefs = Object.fromEntries(literalNames.map((name, i) =>
+ [name, {name, kind:'verified', url:'https://poe2db.tw/us/Synthetic_' + i}]));
+const literalCtx = vm.createContext({DATA:{reference_names:literalRefs}});
+vm.runInContext(namedCopy, literalCtx);
+for (const [i,name] of literalNames.entries()) {
+ assert.ok(literalCtx.linkedNames('Try ' + name + ' tonight.').includes('href="https://poe2db.tw/us/Synthetic_' + i + '"'), name);
+ assert.doesNotMatch(literalCtx.linkedNames('Try ' + name,name), /<a /);
+}
+for (const text of ['Future GemTest', 'Arc Lightning', 'Future GemXName', 'OtherFuture Gem.Name']) {
+ assert.doesNotMatch(literalCtx.linkedNames(text), /<a /, text);
+}
+console.log('PASS: punctuation in future item names is matched literally; nearby wrong matches are not linked.');
