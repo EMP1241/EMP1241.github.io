@@ -69,15 +69,7 @@
       "template": "publication/templates/project-nwsw-workbench.html.tmpl",
       "format": "html",
       "required": {
-        "workbench.gallery_version": 1,
-        "workbench.candidate_date": 1,
-        "workbench.source_version": 1,
-        "workbench.tests.date": 1,
-        "workbench.tests.python": 1,
-        "workbench.tests.frontend": 1,
-        "workbench.tests.browser": 1,
-        "workbench.tests.mapping_frontend": 1,
-        "workbench.tests.mapping_browser": 1
+        "nwsw.report.pages": 1
       }
     },
     {

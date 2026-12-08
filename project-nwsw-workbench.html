@@ -7,7 +7,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="description" content="An independent geographic information systems (GIS) application I built to trace evidence from its original file through review, mapped investigation, and reproducible export.">
+  <meta name="description" content="I built the Bush School USB edition of the Spatial Evidence Workbench to read the assessment, explore interactive maps offline, and rerun supported work locally.">
 
   <meta name="color-scheme" content="dark light">
 
@@ -28,7 +28,7 @@
 
 <script src="gallery.js?v=20261102-captions" defer></script>
 
-<script src="workflow.js" defer></script><script src="motion.js?v=20261023-clarity" defer></script></head>
+<script src="motion.js?v=20261023-clarity" defer></script></head>
 
 <body id="top" data-page="project-nwsw-workbench.html" data-project="nwsw-workbench">
 
@@ -62,59 +62,124 @@
 
 </header>
 
-<main id="main" tabindex="-1"><section class="project-hero"><div class="wrap">
+<main id="main" tabindex="-1">
+<section class="project-hero"><div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span aria-hidden="true"> / </span><span aria-current="page">Case study</span></nav>
+  <div class="project-hero-grid">
+    <div>
+      <span class="eyebrow">Bush School USB edition</span>
+      <h1>Spatial Evidence Workbench</h1>
+      <p class="lead">I built this USB edition for the Bush School so reviewers could read my New World Screwworm assessment, explore the interactive maps offline, and rerun selected analyses with the right software. I also put a Research Architect workflow on the drive so reviewers can use an AI assistant to find evidence and help reproduce a result.</p>
+      <ul class="tags" aria-label="Project features" data-project-tags>
+        <li class="tag">Offline browser reader</li>
+        <li class="tag">Interactive maps</li>
+        <li class="tag">Local reruns</li>
+        <li class="tag">AI assistant workflow</li>
+      </ul>
+      <a class="text-link" href="#project-summary">Project at a glance ↓</a>
+    </div>
+    <div class="project-gallery" data-gallery data-gallery-title="Spatial Evidence Workbench" role="region" aria-roledescription="carousel" aria-label="Screenshots from the Bush School USB">
+      <div class="gallery-track">
+        <figure class="gallery-slide"><a href="assets/screenshots/workbench-usb-start.webp" data-lightbox aria-label="View larger: USB landing page"><img src="assets/screenshots/workbench-usb-start.webp" width="1240" height="530" loading="eager" fetchpriority="high" decoding="async" alt="The Workbench landing page displays the assessment title, section menu, and buttons to browse by question, look up a reference, or open the PDF."></a><figcaption>The USB opens here. Reviewers can browse the assessment by question, open the PDF, or look up a numbered reference.</figcaption></figure>
+        <figure class="gallery-slide" hidden><a href="assets/screenshots/workbench-usb-sources.webp" data-lightbox aria-label="View larger: Evidence by reference"><img src="assets/screenshots/workbench-usb-sources.webp" width="1240" height="755" loading="lazy" decoding="async" alt="The USB’s Evidence by reference page shows its search field and results for USDA budget explanatory notes."></a><figcaption>The citation search shows which references have saved files and how many assessment pages link to them.</figcaption></figure>
+        <figure class="gallery-slide" hidden><a href="assets/screenshots/workbench-usb-guatemala.webp" data-lightbox aria-label="View larger: Guatemala map view"><img src="assets/screenshots/workbench-usb-guatemala.webp" width="1208" height="831" loading="lazy" decoding="async" alt="The USB map viewer zoomed to Guatemala, showing the coastline, rivers, lake outlines, and a scale bar."></a><figcaption>Guatemala at a closer zoom in the USB viewer. Generalized water features are from Natural Earth.</figcaption></figure>
+      </div>
+      <div class="gallery-controls">
+        <button type="button" class="gallery-button" data-gallery-prev data-gallery-control hidden aria-label="Previous project image">←</button>
+        <output data-gallery-count aria-live="polite">1 / 3</output>
+        <button type="button" class="gallery-button" data-gallery-next data-gallery-control hidden aria-label="Next project image">→</button>
+      </div>
+      <div class="gallery-thumbnails">
+        <a href="assets/screenshots/workbench-usb-start.webp" data-slide="0" aria-label="Show image 1: USB landing page" aria-current="true"><img src="assets/screenshots/workbench-usb-start.webp" width="1240" height="530" loading="lazy" decoding="async" alt=""></a>
+        <a href="assets/screenshots/workbench-usb-sources.webp" data-slide="1" aria-label="Show image 2: Evidence by reference"><img src="assets/screenshots/workbench-usb-sources.webp" width="1240" height="755" loading="lazy" decoding="async" alt=""></a>
+        <a href="assets/screenshots/workbench-usb-guatemala.webp" data-slide="2" aria-label="Show image 3: Guatemala map view"><img src="assets/screenshots/workbench-usb-guatemala.webp" width="1208" height="831" loading="lazy" decoding="async" alt=""></a>
+      </div>
+    </div>
+  </div>
+</div></section>
 
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span aria-hidden="true"> / </span><span aria-current="page">Case study</span></nav><div class="project-hero-grid">
+<nav class="section-nav" aria-label="Page sections"><div class="wrap">
+  <a href="#project-summary">Overview</a>
+  <a href="#case-study">Start here</a>
+  <a href="#follow-evidence">Find the evidence</a>
+  <a href="#interactive-maps">Maps</a>
+  <a href="#technical-handoff">Rerun the work</a>
+  <a href="#assistant-workflow">AI assistant</a>
+</div></nav>
 
-<div>
-
-<span class="eyebrow">07 / Independent software · Spatial evidence</span><h1>Spatial Evidence Workbench</h1>
-
-<p class="lead">I independently built the Workbench so a research map can retain the evidence and review history behind it. I designed the records connecting original files, map features, findings, and follow-up work, then built intake, saved investigations, and exports that preserve those connections. The local application is working; I am developing additional review and mapping features for version 0.3.</p>
-
-<ul class="tags" aria-label="Tools and methods used for Spatial Evidence Workbench" data-project-tags=""><li class="tag">Python / Pydantic</li><li class="tag">FastAPI / Uvicorn</li><li class="tag">PostgreSQL / PostGIS / SQL</li><li class="tag">TypeScript</li><li class="tag">HTML / CSS</li><li class="tag">Leaflet</li><li class="tag">Vite</li><li class="tag">pytest</li><li class="tag">SHA-256</li><li class="tag">Shapely / pyproj</li><li class="tag">Windows portable packaging</li></ul><a class="text-link" href="#project-summary">Project at a glance ↓</a>
-
-<aside class="hero-highlights" data-highlights aria-label="Project highlights"><div class="highlight-stage"><article data-hero-highlight><span class="eyebrow">My contribution</span><h2>Independent creator · Application architect &amp; developer</h2><p>I kept original files and their versions available, and built findings that point to a specific row, field, or report section. A reviewer can explain a problem and record what needs to happen next.</p></article><article data-hero-highlight hidden><span class="eyebrow">Under the hood</span><h2>Mapped evidence retains its source context.</h2><p>A saved investigation keeps source records, map shapes, the dated boundary dataset used, and filters together, so reviewers can trace the data and see which map boundaries shaped the result.</p></article><article data-hero-highlight hidden><span class="eyebrow">The handoff</span><h2>The method travels with the result.</h2><p>I built exports that keep the selected evidence, sources, methods, and review notes together for the person receiving the work.</p></article></div><div class="highlight-controls" data-highlight-controls hidden><button type="button" data-highlight-select="0" aria-label="Show highlight 1" aria-pressed="true">01</button><button type="button" data-highlight-select="1" aria-label="Show highlight 2" aria-pressed="false">02</button><button type="button" data-highlight-select="2" aria-label="Show highlight 3" aria-pressed="false">03</button></div></aside></div>
-
-<div class="project-gallery" data-gallery data-gallery-title="Spatial Evidence Workbench" role="region" aria-roledescription="carousel" aria-label="Spatial Evidence Workbench images">
-
-<div class="gallery-track">
-
-<figure class="gallery-slide"><a href="assets/screenshots/nwsw-home.webp" data-lightbox aria-label="View larger: NWSW workbench home screen in a labeled synthetic QA workspace."><img src="assets/screenshots/nwsw-home.webp" width="1440" height="940" loading="eager" fetchpriority="high" decoding="async" alt="NWSW workbench home screen in a labeled synthetic QA workspace."></a><figcaption>The Workbench interface I built, shown in version 0.2.2 on September 22, 2026. I used invented records to demonstrate the review tools.</figcaption></figure><figure class="gallery-slide" hidden><a href="assets/screenshots/nwsw-intake.webp" data-lightbox aria-label="View larger: NWSW Add files interface for preserving original evidence."><img src="assets/screenshots/nwsw-intake.webp" width="1440" height="940" loading="lazy" decoding="async" alt="NWSW Add files interface for preserving original evidence."></a><figcaption>The intake screen I built to preserve original files and track their review. This demonstration uses invented records.</figcaption></figure>
-
-<figure class="gallery-slide" hidden><a href="assets/screenshots/nwsw-provenance.webp" data-lightbox aria-label="View larger: NWSW offline map with linked source and feature provenance in a synthetic QA workspace."><img src="assets/screenshots/nwsw-provenance.webp" width="1440" height="918" loading="lazy" decoding="async" alt="NWSW offline map with linked source and feature provenance in a synthetic QA workspace."></a><figcaption>The offline map and source-history panel, September 22, 2026. Invented locations demonstrate how a map stays connected to its evidence.</figcaption></figure></div>
-
-<div class="gallery-controls">
-
-<button type="button" class="gallery-button" data-gallery-prev data-gallery-control hidden aria-label="Previous project image">←</button><output data-gallery-count aria-live="polite">1 / 3</output><button type="button" class="gallery-button" data-gallery-next data-gallery-control hidden aria-label="Next project image">→</button>
-
-</div>
-
-<div class="gallery-thumbnails">
-
-<a href="assets/screenshots/nwsw-home.webp" data-slide="0" aria-label="Show image 1: NWSW workbench home screen in a labeled synthetic QA workspace." aria-current="true"><img src="assets/screenshots/nwsw-home.webp" width="1440" height="940" loading="lazy" decoding="async" alt=""></a><a href="assets/screenshots/nwsw-intake.webp" data-slide="1" aria-label="Show image 2: NWSW Add files interface for preserving original evidence."><img src="assets/screenshots/nwsw-intake.webp" width="1440" height="940" loading="lazy" decoding="async" alt=""></a>
-
-<a href="assets/screenshots/nwsw-provenance.webp" data-slide="2" aria-label="Show image 3: NWSW offline map with linked source and feature provenance in a synthetic QA workspace."><img src="assets/screenshots/nwsw-provenance.webp" width="1440" height="918" loading="lazy" decoding="async" alt=""></a></div>
-
-</div>
-
-</div>
-
-</div></section><nav class="section-nav" aria-label="Page sections"><div class="wrap"><a href="#project-summary">Overview</a><a href="#case-study">What I built</a><a href="#workflow-title">Workflow</a></div></nav>
 <section class="wrap project-brief" id="project-summary" aria-label="Project at a glance">
-<details class="project-glance" open><summary>Project at a glance</summary>
-<dl class="glance-grid"><div><dt>What it does</dt><dd>Keep original evidence, mapped records, review decisions, and saved investigation scope together in one GIS application.</dd></div><div><dt>My contribution</dt><dd>I independently designed and built the evidence model, PostGIS integration, intake workflow, browser interface, and exports.</dd></div><div><dt>Demonstrated result</dt><dd>I built a working map and review workflow: inspect evidence, save an investigation, assign follow-up work, and record corrections while keeping the originals. Exports preserve the selected file versions and notes. I tested those steps with prepared examples.</dd></div><div><dt>Current status</dt><dd>Working local application. The gallery shows the earlier 0.2.2 interface. Current local source and the September 22 package candidates identify 0.3.0-dev.0; those candidates are separate from a published release. The software keeps evidence available for researchers to assess.</dd></div></dl>
-<a class="text-link glance-more" href="#case-study">Read the full case study ↓</a>
-</details></section>
-<section class="section wrap" id="case-study" aria-label="Project case study"><div class="project-content case-layout"><div class="prose"><h2>Why I built it</h2><p>A map alone does not explain which source version, geographic boundaries, filters, or decisions produced it. I built the Workbench to retain that evidence alongside the map. My data model connects original files, extracted records, geographic features, and review decisions, while the interface lets a researcher inspect those relationships and save an investigation for later review.</p><h2>My role</h2><p>I independently designed and developed the application: its evidence model, spatial database integration, intake and validation workflows, browser interface, saved investigations, and export behavior. I maintain the system as the research requirements evolve.</p><h2>Original evidence stays inspectable</h2><p>I developed the intake workflow to preserve the original file and received version before creating searchable records or map features. I stored automated file checks, human intake decisions, and later research notes separately. A reviewer can therefore see both what arrived and which kind of review it received.</p><h2>A spatial investigation with memory</h2><p>I designed the relationships linking evidence records to map locations and shapes, then implemented them in PostGIS and the Leaflet interface. I built saved investigations that retain the selected sources, dated geographic boundaries, filters, and methods. A later reviewer can retrace that particular map with its original context.</p><h2>Turn review findings into accountable follow-up</h2><p>I extended the Workbench beyond intake into a review-and-follow-up workflow. A reviewer can identify a specific problem, attach supporting addenda, assign the next action with a due date, and retain notes and revision history. Conflicting edits are rejected instead of overwriting newer work.</p><p>Corrections keep the original evidence and identify the problem they address. An earlier decision can still apply when the evidence and the question being reviewed have not changed. Otherwise, the app keeps it as history rather than treating it as current approval. Unresolved file errors still block progress. I also built ZIP packages for individual recipients that preserve the selected versions and notes. The app records preparation and dispatch separately; users send the files themselves.</p><h2>Inspect geographic layers without losing their source</h2><p>I built a catalogue of map layers with separate controls, legends, source records, and notes explaining how records were linked to places. Researchers can download the part they selected. For grid-based data, I placed each cell using its geographic coordinates so the display keeps the data in the right location. Each layer retains its sources and mapping assumptions.</p><h2>Engineering the handoff</h2><p>I built the server-side file checks, data preparation, and export workflow in Python and FastAPI, with PostgreSQL/PostGIS storing the evidence and geometry. I connected those records to the browser using TypeScript and Leaflet. The export I designed carries the selected evidence, map area, methods, and review notes into the handoff, giving the recipient the basis for the result.</p><h2>How I tested the review workflow</h2>
-<p>I tested bringing in evidence, following links between records and maps, reopening saved investigations, and exporting the work. I also checked conflicting edits and input-size limits. Those checks demonstrate the application’s handling of prepared examples. They do not measure sustained heavy use or judge the research conclusions.</p>
-<details class="engineering-evidence"><summary>Inspect functionality, capacity, and file-integrity checks</summary>
-<h3>Functionality</h3><p>I tested whether a reviewer could flag a problem, add a correction, keep a valid earlier decision, and hand off the next action without overwriting newer work. The September 23, 2026 review pass included 535 Python tests, 57 frontend tests, and 42 browser workflows. A separate mapping pass that day added checks of layer-building tools, 65 frontend tests, and eight read-only browser workflows. Each pass covered a different stage of development.</p>
-<h3>Capacity boundaries</h3><p>I tested eight server-request patterns across 3,998 evidence records and displayed 1,000 map points linked to 100 records, checking that a visitor could follow the points back to their evidence. Separate component tests covered 10,000 table rows, 5,000 map features, 250,000 coordinate positions, and 500 files in a ZIP. I checked that the next tested input beyond each limit was rejected. These were size-limit checks; I have not measured all those workloads running together.</p>
-<h3>File and display integrity</h3><p>I checked that a walkthrough kept its 14 source-publisher records and 10 supporting research files identifiable, using receipt records and SHA-256 file fingerprints. I also compared the record inspector with a prepared table: all seven columns and all 472 rows appeared in the expected order. The purpose was to catch changed files or altered displays before someone relied on them.</p>
-</details>
-<p><a class="text-link" href="project-research-architect.html#implementation-example">Run a public file-integrity example →</a></p>
-<h2>Where it fits</h2><p>The Workbench is an independent GIS application. Research Architect generated the project’s coordination system; the <a href="project-nwsw.html">New World Screwworm research case</a> explains the investigation, my mapping contributions, and how the team brings the findings together. The gallery shows the working software using invented test records.</p></div><aside class="case-sidebar" aria-label="Project facts"><dl class="facts"><dt>My role</dt><dd>Independent creator · Application architect &amp; developer</dd><dt>Context</dt><dd>Software supporting New World Screwworm (NWSW) research</dd><dt>Core tools</dt><dd>Python / FastAPI / PostgreSQL / PostGIS / TypeScript / Vite / Leaflet</dd><dt>Status</dt><dd>Working local application · current 0.3.0 development source</dd></dl></aside></div></section><section class="section wrap flow-section" data-workflow aria-labelledby="workflow-title"><div class="flow-copy"><span class="eyebrow">Inside the workflow</span><h2 id="workflow-title" data-flow-title aria-live="polite" aria-atomic="true">Evidence keeps its context.</h2><p class="small">Explore each stage of the work.</p></div><div class="flow-workspace"><div class="flow-controls" data-flow-controls role="group" aria-label="Workflow stages" hidden><button type="button" data-flow-step="0" aria-controls="flow-panel-0" aria-pressed="true"><span>01</span>Preserve the source</button><button type="button" data-flow-step="1" aria-controls="flow-panel-1" aria-pressed="false"><span>02</span>Check and review</button><button type="button" data-flow-step="2" aria-controls="flow-panel-2" aria-pressed="false"><span>03</span>Investigate spatially</button><button type="button" data-flow-step="3" aria-controls="flow-panel-3" aria-pressed="false"><span>04</span>Export with context</button></div><article id="flow-panel-0" class="flow-panel" data-flow-panel data-title="Evidence keeps its context."><h3>Preserve the source</h3><div class="flow-diagram"><div class="flow-node"><span>Input</span><strong>Original files</strong></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><span>Process</span><strong>Preserve / identify / parse</strong></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><span>Output</span><strong>Linked evidence records</strong></div></div><p>I kept original files and their versions available, and built findings that point to a specific row, field, or report section. A reviewer can explain a problem and record what needs to happen next.</p></article><article id="flow-panel-1" class="flow-panel" data-flow-panel data-title="Review becomes part of the record."><h3>Check and review</h3><div class="flow-diagram"><div class="flow-node"><span>Input</span><strong>Incoming evidence</strong></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><span>Process</span><strong>Validation + human review</strong></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><span>Output</span><strong>Recorded review state</strong></div></div><p>A reviewer can distinguish automated file checks from people’s decisions, read the findings and supporting notes, and see who needs to act next. A prepared package preserves the file versions and notes selected for it.</p></article><article id="flow-panel-2" class="flow-panel" data-flow-panel data-title="Mapped evidence retains its source context."><h3>Investigate spatially</h3><div class="flow-diagram"><div class="flow-node"><span>Input</span><strong>Reviewed records + geometry</strong></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><span>Process</span><strong>PostGIS + Leaflet</strong></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><span>Output</span><strong>Saved investigation</strong></div></div><p>A saved investigation keeps source records, map shapes, boundary releases, and filters together, so a reviewer can see where the data came from and which geographic version was used.</p></article><article id="flow-panel-3" class="flow-panel" data-flow-panel data-title="The method travels with the result."><h3>Export with context</h3><div class="flow-diagram"><div class="flow-node"><span>Input</span><strong>Investigation scope</strong></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><span>Process</span><strong>Package evidence + methods</strong></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><span>Output</span><strong>Reproducible handoff</strong></div></div><p>I built exports that keep the selected evidence, sources, methods, and review notes together for the person receiving the work.</p></article></div></section><nav class="section wrap project-pagination" aria-label="Project navigation"><a class="button button--secondary" href="projects.html">← All projects</a><a class="next-project" href="project-cole.html"><span class="eyebrow">Next project · 08</span>COLE · Cost Of Living Explorer →</a></nav><p id="action-status" class="visually-hidden" role="status"></p></main><footer class="site-footer"><div class="wrap footer-row">
+  <details class="project-glance" open>
+    <summary>Project at a glance</summary>
+    <dl class="glance-grid">
+      <div><dt>Who I built it for</dt><dd>Bush School reviewers who needed a practical way to read the assessment and inspect the work behind it.</dd></div>
+      <div><dt>What I built</dt><dd>An offline browser reader with linked citations, a searchable file inventory, and interactive map viewers. The drive also carries the software handoff and an assistant workflow.</dd></div>
+      <div><dt>What a reviewer can do</dt><dd>Read the report, switch map layers and dates, or rerun a supported result on a computer with the required software. An assistant can help find the right files and carry out the steps.</dd></div>
+      <div><dt>Completed</dt><dd>I assembled the November 2026 edition and checked offline navigation and file opening from the physical USB.</dd></div>
+    </dl>
+    <a class="text-link glance-more" href="#case-study">See how I built the handoff ↓</a>
+  </details>
+</section>
+
+<section class="section wrap" id="case-study" aria-label="Project case study">
+  <div class="project-content case-layout">
+    <div class="prose">
+      <h2>One file starts the review.</h2>
+      <p>A reviewer might have time for the executive summary or want to check one particular claim. I wanted both people to be able to start using the USB as soon as they plugged it in. I put <strong>START HERE.html</strong> at the top of the drive. It opens the Workbench reader in a browser without an account, installation, or internet connection. A reviewer can read the executive summary, jump to one of the eleven research questions, or browse the 169-page assessment by its printed page numbers.</p>
+      <p>I brought the figures and recorded briefing into the same reader so someone coming from the presentation can find a marked segment and open the relevant part of the assessment.</p>
+
+      <h2 id="follow-evidence">From a claim to its sources</h2>
+      <p>I connected the assessment’s numbered citations to <strong>Evidence by reference</strong>. A reviewer can see which pages use a source, read the notes on it, and open the saved copy when one is available. I also built a <strong>Claims &amp; evidence</strong> view for someone who starts with a conclusion and wants to see what supports it and how far it can be taken.</p>
+      <p>I also built the <strong>Source files</strong> catalog for someone who already has a document and wants to know whether it is the same copy I used. They can search by name or file type, or use a file fingerprint to identify a renamed copy.</p>
+
+      <h2 id="interactive-maps">Explore the maps offline</h2>
+      <p>I put the map viewers and the files they draw from on the USB. A reader can open a map beside the assessment, zoom in to see a smaller area, or switch off a layer to see what it adds. Maps with a time control let a reviewer bring up another date for the same area.</p>
+      <div data-image-set data-gallery-title="Offline map viewer">
+        <figure class="app-screenshot" data-image-frame>
+          <a href="assets/screenshots/workbench-usb-map-detail.webp" data-lightbox aria-label="Enlarge the Offline map viewer screenshot"><img src="assets/screenshots/workbench-usb-map-detail.webp" width="1208" height="1043" loading="lazy" decoding="async" alt="The USB’s map viewer shows Mexico and Guatemala with waterways, a scale bar, and controls for layers, dates, and zoom."></a>
+          <figcaption>The map viewer running from the USB with the basemap and water layer visible. Generalized water features are from Natural Earth. <a class="text-link" href="assets/screenshots/workbench-usb-map-detail.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+        </figure>
+      </div>
+
+      <h2 id="technical-handoff">Rerun a result from the Workbench</h2>
+      <p>I built <strong>Trace &amp; Reproduce</strong> so a reviewer can start with a figure, table, or report page and find the files and settings behind it. For supported results, the Workbench gives them the code, inputs, and instructions to rerun the work locally. The computation uses the software that method requires. The saved output gives the reviewer something to compare their new result against, and the reader flags missing files or older versions.</p>
+      <p>I kept the original files and saved output together and provided instructions for running a working copy. A reviewer can keep the saved result in view while checking what the new run produced.</p>
+      <div data-image-set data-gallery-title="Trace &amp; Reproduce">
+        <figure class="app-screenshot" data-image-frame>
+          <a href="assets/screenshots/workbench-usb-rerun-detail.webp" data-lightbox aria-label="Enlarge the Trace &amp; Reproduce screenshot"><img src="assets/screenshots/workbench-usb-rerun-detail.webp" width="1240" height="625" loading="lazy" decoding="async" alt="The Trace and Reproduce page for an assessment table displays links to its PDF page, method record, and portable steps."></a>
+          <figcaption>A Trace &amp; Reproduce record from the USB. This table links to its exact report page and method record. Supported computational results also have instructions for a local rerun. <a class="text-link" href="assets/screenshots/workbench-usb-rerun-detail.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+        </figure>
+      </div>
+
+      <h2 id="assistant-workflow">Use the assistant workflow on the USB</h2>
+      <p>I embedded a <strong><a class="text-link" href="project-research-architect.html">Research Architect</a></strong> workflow that Codex or Claude Code can use when it opens the folder. It gives the assistant directions for finding sources, citing the relevant page or record, and showing where the evidence runs out. With local tool access and the required software, the assistant can also help rerun a supported workflow and compare its output with the saved result.</p>
+      <p>When the assistant finds a source, the workflow tells it to point the reviewer to the specific page, table row, or figure. From there, they can read the source themselves or ask the assistant to trace how it connects to a result.</p>
+      <div data-image-set data-gallery-title="Workbench Reader guide">
+        <figure class="app-screenshot" data-image-frame>
+          <a href="assets/screenshots/workbench-usb-assistant-detail.webp" data-lightbox aria-label="Enlarge the Workbench Reader guide screenshot"><img src="assets/screenshots/workbench-usb-assistant-detail.webp" width="1120" height="388" loading="lazy" decoding="async" alt="The USB’s Workbench Reader guide explains the Research Architect workflow and opening the folder with Codex or Claude Code."></a>
+          <figcaption>The assistant guide on the USB explains how to use the embedded Research Architect workflow with Codex or Claude Code. <a class="text-link" href="assets/screenshots/workbench-usb-assistant-detail.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+        </figure>
+      </div>
+      <h2>How I made the drive portable</h2>
+      <p>I used links that locate files relative to the reader. The same links work when Windows assigns the drive a different letter or a reviewer copies the complete folder elsewhere. I tested the physical drive offline in Edge on Windows, including map controls, citation links, and opening selected files.</p>
+      <p><a class="text-link" href="project-nwsw.html">Explore the research that went into the assessment →</a></p>
+    </div>
+    <aside class="case-sidebar" aria-label="Project facts">
+      <dl class="facts">
+        <dt>My role</dt><dd>Assessment author and Workbench developer</dd>
+        <dt>Prepared for</dt><dd>The Bush School</dd>
+        <dt>On the drive</dt><dd>NWSW Workbench Browser</dd>
+        <dt>Handoff edition</dt><dd>November 2026</dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<nav class="section wrap project-pagination" aria-label="Project navigation">
+  <a class="button button--secondary" href="projects.html">← All projects</a>
+  <a class="next-project" href="project-cole.html"><span class="eyebrow">Next project · 08</span>COLE · Cost Of Living Explorer →</a>
+</nav>
+<p id="action-status" class="visually-hidden" role="status"></p>
+</main><footer class="site-footer"><div class="wrap footer-row">
 
 <div>Brandon Santor<p class="small">Personal portfolio · Geospatial research &amp; software</p>
 
