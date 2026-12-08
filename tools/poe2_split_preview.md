@@ -37,3 +37,7 @@ The parity check executed existing logic before its browser bootstrap in a Node 
 ## Decision
 
 Do not publish this split unchanged. Next experiment: keep the homepage data genuinely small and defer the full ledger until Patch History or Global Search, using explicit loading/error states and restoring direct hash routes. Measure cold and repeat visits against the current production-shaped build at phone widths, including offline/error recovery and the existing local watchlist. Only switch the build once old URLs, patch archive, exact search, saved state and rollback pass. Treat a new hostname as a separate release decision.
+
+### Deferred-ledger data budget
+
+`node tools/estimate_poe2_home_bootstrap.cjs docs/poe2/index.html` runs the existing highlight selector in a Node VM and estimates a payload carrying the eight patch descriptors, live counters, latest amendment, eight current highlights, ten starter choices, and currently verified inline-link targets. The current ledger object is 952,022 raw bytes / 134,619 estimated gzip bytes. The projected homepage model is 24,829 raw bytes / 7,589 estimated gzip bytes (94.4% less compressed data), not a whole-page estimate. The runtime still fetches all data in the prior split prototype. Wiring this partial model to the homepage and loading the archive on navigation are separate next steps.
