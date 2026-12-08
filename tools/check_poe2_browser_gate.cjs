@@ -97,6 +97,7 @@ async function main(){
    const pages=page.locator('#mobile-pages-toggle');
    await pages.press('Enter');
    assert.equal(await pages.getAttribute('aria-expanded'),'true');
+   await page.waitForFunction(()=>document.activeElement.matches('#sidebar button[data-page="overview"]'),null,{timeout:2000}).catch(()=>{});
    const opened=await observe();
    await page.keyboard.press('Tab');
    const next=await observe();
@@ -105,10 +106,7 @@ async function main(){
    assert.equal(await pages.getAttribute('aria-expanded'),'false');
    const proof={amendments,amendmentNext,opened,next,closed};
    console.log(JSON.stringify({width,proof}));
-   if(false){
-    assert.notEqual(amendments.summary,'note-revisions-1.0.0');
-    assert.equal(opened.id,'mobile-pages-toggle');
-   }else{
+   {
     assert.equal(amendments.summary,'note-revisions-1.0.0');
     assert.equal(amendments.tag,'SUMMARY');
     assert.notEqual(amendments.outline,'none');
@@ -119,6 +117,7 @@ async function main(){
     assert.equal(next.page,'analytics');
     assert.equal(closed.id,'mobile-pages-toggle');
     await pages.press('Space');
+    await page.waitForFunction(()=>document.activeElement.matches('#sidebar button[data-page="overview"]'),null,{timeout:2000});
     await page.keyboard.press('Tab');
     await page.keyboard.press('Enter');
     await page.waitForURL(origin+guide+'#page=analytics');
