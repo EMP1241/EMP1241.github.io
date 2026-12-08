@@ -137,7 +137,7 @@ console.log('PASS: ten first-session guides and exact quality/condition controls
 
 const searchCode=code.slice(code.indexOf('const ledgerSearchIndex'),code.indexOf('// A watchlist is a private'));
 const searchCtx=vm.createContext({});
-vm.runInContext(searchCode,searchCtx);
+vm.runInContext(coverage+searchCode,searchCtx);
 const eligibleSearch=data.entries.filter(e=>e.ver==='1.0.0');
 const actualSearch=q=>{
  const {scores,typoFallback}=searchCtx.scoresForLedgerSearch(eligibleSearch,searchCtx.normalizeLedgerSearch(q));
@@ -172,3 +172,19 @@ assert.equal((globalVerdicts.match(/aria-pressed="true"/g)||[]).length,1);
 assert.match(html,/<select id="cat-global" aria-label="Patch category"/);
 assert.ok(code.includes("chip.setAttribute('aria-pressed',String(chip.dataset.v===vFilter))"));
 console.log('PASS: seven native verdict buttons, one selected state, named Patch category.');
+
+const verdictTally=call('tallyLedgerVerdicts',data.entries,data.patches);
+const fullVersion=data.entries.filter(r=>r.ver==='1.0.0');
+const unresolved=fullVersion.filter(r=>!call('isChecked',r));
+assert.ok(unresolved.length>0);
+for(const r of unresolved){
+ assert.equal(call('ledgerVerdict',r),'DRAFT');
+ assert.equal(call('ledgerMatchesVerdict',r,r.verdict),false);
+ assert.equal(call('ledgerMatchesVerdict',r,'ALL'),true);
+}
+assert.equal(verdictTally.byPatch['1.0.0'].DRAFT,unresolved.length);
+assert.equal(Object.values(verdictTally.byPatch['1.0.0']).reduce((a,b)=>a+b),fullVersion.length);
+assert.equal(verdictTally.byPatch['1.0.0'].REMOVED,fullVersion.filter(r=>call('isChecked',r)&&r.verdict==='REMOVED').length);
+assert.equal(call('ledgerVerdict',entries.get('p100-checked-arc')),'MIXED');
+assert.ok(actualSearch('Frantic Rapid Attacks').names.some(n=>/Rapid Attacks/.test(n)));
+console.log('PASS: unresolved records keep their IDs and search aliases, but are excluded from directional filters and chart totals.');

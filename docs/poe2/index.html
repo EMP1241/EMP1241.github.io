@@ -332,7 +332,7 @@
   .b-NEW { background: var(--new-bg); color: var(--new); border: 1px solid rgba(56,189,248,0.38); }
   .b-REMOVED { background: var(--removed-bg); color: var(--removed); border: 1px solid rgba(192,132,252,0.38); }
   .b-MIXED { background: var(--mixed-bg); color: var(--mixed); border: 1px solid rgba(251,146,60,0.38); }
-  .b-UNTOUCHED { background: var(--untouched-bg); color: var(--untouched); border: 1px solid rgba(148,163,184,0.32); }
+  .b-DRAFT, .b-UNTOUCHED { background: var(--untouched-bg); color: var(--untouched); border: 1px solid rgba(148,163,184,0.32); }
 
   /* Filter Toolbar */
   .toolbar {
@@ -800,6 +800,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
             <span><i class="leg-dot" style="background:var(--mixed)"></i>MIXED</span>
             <span><i class="leg-dot" style="background:var(--nerf)"></i>NERF</span>
             <span><i class="leg-dot" style="background:var(--removed)"></i>REMOVED</span>
+            <span><i class="leg-dot" style="background:#94a3b8"></i>Draft (not verified)</span>
           </div>
         </div>
         <div class="chart-card" style="margin-bottom:0;">
@@ -1426,6 +1427,15 @@ const WEIGHTS = {
 
 
 function isChecked(e){return e.source_status.startsWith('Checked')||e.source_status.startsWith('Confirmed');}
+function ledgerVerdict(e){return isChecked(e)?e.verdict:'DRAFT';}
+function ledgerMatchesVerdict(e,filter){return filter==='ALL'||ledgerVerdict(e)===filter;}
+function tallyLedgerVerdicts(entries,patches){
+ const kinds=['NEW','BUFF','NERF','REWORK','MIXED','REMOVED','DRAFT'];
+ const zero=()=>Object.fromEntries(kinds.map(v=>[v,0]));
+ const totals=zero(),byPatch=Object.fromEntries(patches.map(p=>[p.ver,zero()]));
+ for(const e of entries){const v=ledgerVerdict(e);byPatch[e.ver][v]++;totals[v]++;}
+ return {totals,byPatch};
+}
 function wasNameOnly(e){return isChecked(e)&&e.verdict==='NEW'&&e.delta==='Introduced in 1.0.0'&&/individual properties are not supplied/i.test(e.detail);}
 function numericCoverage(e){return NUMERIC_DETAILS[e.ver]?.records?.[e.id]||'';}
 function isNameOnly(e){return wasNameOnly(e)&&!numericCoverage(e);}
@@ -1986,7 +1996,7 @@ function searchLedgerRecord(e){
   const canonical=normalizeLedgerSearch(e.entity);
   const exact=[...new Set([e.entity,...(e.aliases||[])].flatMap(n=>[n,...String(n).split('→')]).map(normalizeLedgerSearch).filter(Boolean))];
   const name=exact.join(' ');
-  const all=normalizeLedgerSearch([e.entity,e.cat,e.delta,e.detail,e.verdict,e.ver,...(e.aliases||[]),e.plain,e.source_section,e.source_passage,...(e.related_cats||[]),...(e.weapon_family||[]),e.gear_kind,e.notes_revision?.date,e.notes_revision?.section].filter(Boolean).join(' '));
+  const all=normalizeLedgerSearch([e.entity,e.cat,e.delta,e.detail,ledgerVerdict(e),e.ver,...(e.aliases||[]),e.plain,e.source_section,e.source_passage,...(e.related_cats||[]),...(e.weapon_family||[]),e.gear_kind,e.notes_revision?.date,e.notes_revision?.section].filter(Boolean).join(' '));
   ledgerSearchIndex.set(e,{canonical,name,all,exact,nameWords:ledgerWords(name),allWords:ledgerWords(all)});
  }
  return ledgerSearchIndex.get(e);
@@ -2253,7 +2263,7 @@ function renderPatchPage(viewKey,opts={}) {
     if(sourceFilter==='NUMERIC'&&!numericCoverage(e))return false;
     if(!matchesLedgerCategory(e,catSel))return false;
     if(gearFamily!=='ALL'&&!(e.weapon_family||[]).includes(gearFamily)&&!((e.weapon_family||[]).includes('All martial weapons')&&["One-hand maces","Two-hand maces","Spears","Quarterstaves","Crossbows","Bows","Daggers","Swords","Traps","Talismans"].includes(gearFamily)))return false;
-    return vFilter==='ALL'||e.verdict===vFilter;
+    return ledgerMatchesVerdict(e,vFilter);
   });
   const eligibleIds=new Set(eligible.map(e=>e.id));
   const {scores,typoFallback}=scoresForLedgerSearch(eligible,q);
@@ -2280,7 +2290,7 @@ function renderPatchPage(viewKey,opts={}) {
         <div class="entry-main" tabindex="0" role="button" aria-label="Read ${esc(r.entity)}" onclick="this.parentElement.classList.toggle('open')">
           <div class="e-cat">${esc(r.cat)}${r.weapon_family?.length?`<div class="source-tag">${esc(r.weapon_family.join(' / '))}</div>`:''}</div>
           <div class="e-ent">${renderEntryTitle(r)}${renderReferenceHint(r)}<div class="source-tag ${isChecked(r)?'checked':'draft'}">${esc(sourceTagLabel(r))}</div></div>
-          <div><span class="badge b-${esc(r.verdict)}">${esc(r.verdict)}</span></div>
+          <div><span class="badge b-${esc(ledgerVerdict(r))}">${ledgerVerdict(r)==='DRAFT'?'Draft':esc(r.verdict)}</span></div>
           <div class="e-delta">${esc((r.cat==='Weapons'||r.cat==='Unique Items')?r.delta:r.plain||r.delta)}</div>
           <div class="e-actions">
             <button class="icon-btn" onclick="copyDeepLink('${esc(r.id)}', event)" title="Copy direct Discord link">#</button>
@@ -2356,8 +2366,8 @@ function renderUntouched() {
 
 function renderStaticCharts() {
   const chrono = [...DATA.patches].sort(comparePatchVersions).reverse();
-  const verdictsOrder = ['NEW','BUFF','REWORK','MIXED','NERF','REMOVED'];
-  const colors = { NEW:'#38bdf8', BUFF:'#22c55e', REWORK:'#f59e0b', MIXED:'#fb923c', NERF:'#ef4444', REMOVED:'#c084fc' };
+  const verdictsOrder = ['NEW','BUFF','REWORK','MIXED','NERF','REMOVED','DRAFT'];
+  const colors = { NEW:'#38bdf8', BUFF:'#22c55e', REWORK:'#f59e0b', MIXED:'#fb923c', NERF:'#ef4444', REMOVED:'#c084fc', DRAFT:'#94a3b8' };
   const totals = chrono.map(p => {
     const m = DATA.patch_verdicts[p.ver] || {};
     return verdictsOrder.reduce((s, v) => s + (m[v] || 0), 0);
@@ -2463,10 +2473,8 @@ function renderAscendancyChart() {
 
 
 function refreshDerivedData(){
- const verdicts=['NEW','BUFF','NERF','REWORK','MIXED','REMOVED'];
- const zero=()=>Object.fromEntries(verdicts.map(v=>[v,0]));
- DATA.total_verdicts=zero(); DATA.patch_verdicts=Object.fromEntries(DATA.patches.map(p=>[p.ver,zero()]));
- for(const e of DATA.entries){DATA.patch_verdicts[e.ver][e.verdict]++;DATA.total_verdicts[e.verdict]++;}
+ const {totals:verdictTotals,byPatch}=tallyLedgerVerdicts(DATA.entries,DATA.patches);
+ DATA.total_verdicts=verdictTotals; DATA.patch_verdicts=byPatch;
  const cnt=versions=>DATA.entries.filter(e=>versions.includes(e.ver)).length;
  const fullPatches=getFullReleasePatches();const n100=cnt(fullPatches.map(p=>p.ver)),n050=cnt(['0.5.0','0.5.5']),nArchive=DATA.entries.length-n100-n050;
  const totals={p100:n100,p050:n050,archive:nArchive,'search-roadmap':DATA.entries.length};
