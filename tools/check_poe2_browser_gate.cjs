@@ -79,6 +79,55 @@ async function main(){
   assert.ok(gap>=-1,JSON.stringify(evidence));assert.ok(table.left>=-1&&table.right<=width+1,JSON.stringify(evidence));
   return evidence;
  });
+
+ for(const width of [320,390])await test('keyboard focus at '+width+'px',async()=>{
+  generation='A';
+  const ctx=await make({viewport:{width,height:800},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+  try{
+   const page=await ctx.newPage();
+   const observe=()=>page.evaluate(()=>({tag:document.activeElement.tagName,id:document.activeElement.id,page:document.activeElement.dataset.page,summary:document.activeElement.closest('details')?.id,outline:getComputedStyle(document.activeElement).outlineStyle}));
+   await page.goto(origin+guide);
+   await page.getByRole('link',{name:/Latest note amendments/}).press('Enter');
+   const header=page.locator('[id="note-revisions-1.0.0"] summary');
+   await header.waitFor({state:'visible'});
+   const amendments=await observe();
+   await page.keyboard.press('Tab');
+   const amendmentNext=await observe();
+   await page.goto(origin+guide);
+   const pages=page.locator('#mobile-pages-toggle');
+   await pages.press('Enter');
+   assert.equal(await pages.getAttribute('aria-expanded'),'true');
+   const opened=await observe();
+   await page.keyboard.press('Tab');
+   const next=await observe();
+   await page.keyboard.press('Escape');
+   const closed=await observe();
+   assert.equal(await pages.getAttribute('aria-expanded'),'false');
+   const proof={amendments,amendmentNext,opened,next,closed};
+   console.log(JSON.stringify({width,proof}));
+   if(true){
+    assert.notEqual(amendments.summary,'note-revisions-1.0.0');
+    assert.equal(opened.id,'mobile-pages-toggle');
+   }else{
+    assert.equal(amendments.summary,'note-revisions-1.0.0');
+    assert.equal(amendments.tag,'SUMMARY');
+    assert.notEqual(amendments.outline,'none');
+    assert.equal(amendmentNext.summary,'note-revisions-1.0.0');
+    assert.equal(amendmentNext.tag,'A');
+    assert.equal(opened.page,'overview');
+    assert.notEqual(opened.outline,'none');
+    assert.equal(next.page,'analytics');
+    assert.equal(closed.id,'mobile-pages-toggle');
+    await pages.press('Space');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    await page.waitForURL(origin+guide+'#page=analytics');
+    assert.equal(await pages.getAttribute('aria-expanded'),'false');
+    assert.equal(await page.locator('#page-analytics h2').evaluate(el=>document.activeElement===el),true);
+   }
+   return proof;
+  }finally{await ctx.close();}
+ });
  }finally{await browser.close();server.close();}
  console.log(JSON.stringify({results},null,2));if(results.some(x=>x.result==='FAIL'))process.exitCode=1;
 }
