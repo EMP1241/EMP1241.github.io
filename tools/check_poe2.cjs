@@ -49,18 +49,46 @@ console.log('PASS: guide JS syntax, 7 pages, pagination 25, stable IDs, pending 
  const bundle=JSON.parse(fs.readFileSync(path.join(root,spec.file),'utf8'));
  const [id,record]=Object.entries(bundle.records)[0]||[];
  if(!record)return;
- const calls=[];
- let mismatched=true;
- const delivery=vm.createContext({NUMERIC_PROFILE_ASSETS:true,DATA:data,NUMERIC_DETAILS:manifest,
-  fetch:async url=>{calls.push(url);return {ok:true,json:async()=>({schema_version:1,
-   version:ver,revision:spec.revision,id:mismatched?'incorrect-id':id,record})};}});
- vm.runInContext(esc+coverage+numerical,delivery);
- await assert.rejects(delivery.loadNumericProfile(ver,id),/Mismatched profile asset/);
- mismatched=false;
- assert.deepEqual(await delivery.loadNumericProfile(ver,id),record);
- assert.deepEqual(await delivery.loadNumericProfile(ver,id),record);
- assert.deepEqual(calls,Array(2).fill('./data/gem-profile-assets/'+ver+'/'+id+'.json?rev='+spec.revision));
- console.log('PASS: published drawers load one profile, reject mismatches and retry/cache correctly.');
+ const {createHash,webcrypto}=require('node:crypto');
+ const envelope=(revision,extra={})=>Buffer.from(JSON.stringify({schema_version:1,version:ver,revision,id,record,...extra}));
+ const good=envelope(spec.revision), future=envelope(spec.revision+1);
+ const hash=buf=>createHash('sha256').update(buf).digest('hex');
+ const configure=(rev,declared)=>({[ver]:{...spec,revision:rev,assets:{[id]:hash(declared)}}});
+ function loader(version,declared,changes){
+  const calls=[],navigation=[];
+  const win={location:{href:'https://example.invalid/docs/poe2/?x=y',replace(url){navigation.push(url);}}};
+  const sandbox=vm.createContext({NUMERIC_PROFILE_ASSETS:true, DATA:data, NUMERIC_DETAILS:configure(version,declared),
+   crypto:webcrypto, TextDecoder, URL, window:win,
+   fetch:async url=>{calls.push(url);const payload=changes(calls.length);return typeof payload==='number'
+    ?{ok:false,status:payload}:{ok:true,arrayBuffer:async()=>payload};}});
+  vm.runInContext(esc+coverage+numerical,sandbox);
+  return {calls, navigation, sandbox, load:()=>sandbox.loadNumericProfile(ver,id)};
+ }
+ const transient=loader(spec.revision,good,n=>n===1?503:good);
+ assert.equal(transient.calls.length,0);
+ await assert.rejects(transient.load(),/HTTP 503/);
+ assert.deepEqual(await Promise.all([transient.load(),transient.load()]),[record,record]);
+ assert.equal(transient.calls.length,2);
+ assert.equal(transient.calls[0],'./data/gem-profile-assets/'+ver+'/r'+spec.revision+'/'+id+'.'+hash(good)+'.json');
+ const stale=loader(spec.revision,good,()=>404);
+ for(let i=0;i<2;i++)await assert.rejects(stale.load(),e=>e.stale&&e.message==='Profile unavailable');
+ assert.equal(stale.calls.length,1);
+ stale.sandbox.refreshGuideForGem(id);
+ assert.equal(new URL(stale.navigation[0]).hash,'#'+id);
+ assert.equal(new URL(stale.navigation[0]).searchParams.has('_guide_refresh'),true);
+ const changed=loader(spec.revision,good,()=>future);
+ await assert.rejects(changed.load(),/Profile digest mismatch/);
+ const fresh=loader(spec.revision+1,future,()=>future);
+ assert.deepEqual(await fresh.load(),record);
+ assert.notEqual(fresh.calls[0],stale.calls[0]);
+ const impostor=envelope(spec.revision,{record:{...record,entity:'Wrong entity'}});
+ const nested=loader(spec.revision,impostor,()=>impostor);
+ await assert.rejects(nested.load(),/Record not matched/);
+ await assert.rejects(nested.load(),/Record not matched/);
+ assert.equal(nested.calls.length,1);
+ const wrong=envelope(spec.revision,{id:'incorrect-id'});
+ await assert.rejects(loader(spec.revision,wrong,()=>wrong).load(),/Mismatched profile asset/);
+ console.log('PASS: content-addressed profiles, same-shard concurrency, stale classification, exact refresh, identity and transient retry.');
 })().catch(err=>{ console.error(err);process.exitCode=1; });
 
 const exactReferences = {
