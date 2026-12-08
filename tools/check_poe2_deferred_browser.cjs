@@ -4,6 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const http=require('node:http');
+const {gzipSync}=require('node:zlib');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const base=process.argv[2];
 if(!base)throw Error('Pass an artifacts directory containing baseline/ and preview/');
@@ -23,7 +24,10 @@ const srv=http.createServer(async(req,res)=>{
  try{
   const raw=await fs.readFile(item);
   const mime={'.html':'text/html; charset=utf-8','.json':'application/json','.webp':'image/webp','.png':'image/png','.js':'text/javascript'};
-  res.writeHead(200,{'Content-Type':mime[path.extname(item)]||'application/octet-stream','Cache-Control':'no-store'}).end(raw);
+  const compress=/\bgzip\b/.test(req.headers['accept-encoding']||'') && /\.(html|json|js|css)$/.test(item);
+  const body=compress?gzipSync(raw):raw;
+  res.writeHead(200,{'Content-Type':mime[path.extname(item)]||'application/octet-stream',
+   'Cache-Control':'no-store','Content-Length':body.length,...(compress?{'Content-Encoding':'gzip'}:{})}).end(body);
  }catch(e){res.writeHead(e.code==='ENOENT'?404:500).end();}
 });
 async function main(){
@@ -113,6 +117,34 @@ async function main(){
     assert.equal(requests.length,start+3);
     return {cancelledRoute:'archive',stayedOn:'classes',retryRoute:entry};
    }finally{delay=0;fail=false;await context.close();}
+  });
+  if(process.env.KOC_PROFILE==='1')await test('Cold 390 px profile: initial home versus direct gem',async()=>{
+   const raw={home:{baseline:[],preview:[]},deepGem:{baseline:[],preview:[]}};
+   for(const mode of Object.keys(raw))for(let i=0;i<3;i++){
+    for(const [kind,baseUrl] of i%2 ? [['preview',preview],['baseline',baseline]] : [['baseline',baseline],['preview',preview]]){
+     const {context,page}=await open(390);
+     try{
+      const cdp=await context.newCDPSession(page);
+      await cdp.send('Network.enable');
+      await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+      await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750,connectionType:'cellular3g'});
+      await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+      const start=performance.now();
+      await page.goto(baseUrl+(mode==='deepGem'?'#'+entry:''),{waitUntil:'domcontentloaded'});
+      if(mode==='deepGem')await page.locator('[data-gem-id="'+entry+'"] summary').waitFor({state:'visible'});
+      else await page.getByRole('link',{name:/Latest note amendments/}).waitFor({state:'visible'});
+      const elapsed=performance.now()-start;
+      const details=await page.evaluate(()=>{
+       const n=performance.getEntriesByType('navigation')[0];
+       return {encodedHTML:n.encodedBodySize,domContentLoaded:Math.round(n.domContentLoadedEventEnd),encodedLedger:performance.getEntriesByType('resource').find(x=>x.name.includes('/static-deferred/'))?.encodedBodySize||0};
+      });
+      raw[mode][kind].push({...details,readyMs:Math.round(elapsed)});
+     }finally{await context.close();}
+    }
+   }
+   const median=v=>v.map(x=>x.readyMs).sort((a,b)=>a-b)[1];
+   return {emulation:{width:390,latencyMs:150,downloadBytesPerSec:200000,cpuSlowdown:4,samples:3},raw,
+    medianReadyMs:Object.fromEntries(Object.entries(raw).map(([mode,types])=>[mode,{baseline:median(types.baseline),preview:median(types.preview)}]))};
   });
  }finally{await browser.close();}
  console.log(JSON.stringify({results},null,2));if(results.some(r=>!r.pass))process.exitCode=1;
