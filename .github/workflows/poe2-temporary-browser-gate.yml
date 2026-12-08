@@ -1,0 +1,22 @@
+name: PoE2 temporary browser gate
+on:
+  push:
+    branches: [poe2/dex-browser-gate-preview-20261208]
+permissions:
+  contents: read
+jobs:
+  browser-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Create isolated A and B fixtures
+        run: python3 -B tools/poe2_browser_fixture.py
+      - name: Install pinned Chromium test tooling
+        run: |
+          npm install --no-audit --no-fund --prefix /tmp/koc-qa-deps playwright@1.58.2
+          /tmp/koc-qa-deps/node_modules/.bin/playwright install chromium
+      - name: Verify recovery, rollback, retry and phone layout
+        env:
+          PLAYWRIGHT_MODULE: /tmp/koc-qa-deps/node_modules/playwright
+        run: node tools/check_poe2_browser_gate.cjs
