@@ -1553,6 +1553,7 @@ function renderEntityReferences(refs){
 }
 
 // Versioned, on-demand numerical properties. Never infer missing levels or DPS.
+const NUMERIC_PROFILE_ASSETS = false;
 const numericBundleCache=new Map();
 const numericStateLabels={changed:"Changed",unchanged:"Unchanged",newly_disclosed:"Newly disclosed / no prior value",removed:"Removed",reworked:"Reworked; not a direct comparison"};
 function renderGemDetails(r){
@@ -1593,14 +1594,29 @@ function loadNumericBundle(ver){
  }
  return numericBundleCache.get(ver);
 }
+function loadNumericProfile(ver,id){
+ const spec=NUMERIC_DETAILS[ver];
+ if(!spec||!Object.prototype.hasOwnProperty.call(spec.records,id))return Promise.reject(Error('No numerical profile'));
+ if(!NUMERIC_PROFILE_ASSETS)return loadNumericBundle(ver).then(bundle=>bundle.records[id]);
+ const key=ver+'/'+id;
+ if(!numericBundleCache.has(key)){
+  const path='./data/gem-profile-assets/'+encodeURIComponent(ver)+'/'+encodeURIComponent(id)+'.json?rev='+encodeURIComponent(spec.revision);
+  const request=fetch(path,{credentials:'same-origin'}).then(response=>{if(!response.ok)throw Error('HTTP '+response.status);return response.json();}).then(asset=>{
+   if(asset.schema_version!==1||asset.version!==ver||asset.revision!==spec.revision||asset.id!==id||!asset.record)throw Error('Mismatched profile asset');
+   return asset.record;
+  }).catch(err=>{numericBundleCache.delete(key);throw err;});
+  numericBundleCache.set(key,request);
+ }
+ return numericBundleCache.get(key);
+}
 async function loadGemDetails(drawer){
  if(drawer.dataset.loadState==='loading'||drawer.dataset.loadState==='loaded')return;
  const pane=drawer.querySelector('.gem-number-content');
  drawer.dataset.loadState='loading';pane.textContent='Loading numerical details…';
  try{
-  const bundle=await loadNumericBundle(drawer.dataset.gemVersion);
-  const record=bundle.records[drawer.dataset.gemId];
-  const entry=DATA.entries.find(e=>e.id===drawer.dataset.gemId&&e.ver===bundle.version);
+  const {gemVersion,gemId}=drawer.dataset;
+  const record=await loadNumericProfile(gemVersion,gemId);
+  const entry=DATA.entries.find(e=>e.id===gemId&&e.ver===gemVersion);
   if(!entry||!record||record.entity!==entry.entity||record.coverage!==numericCoverage(entry))throw Error('Record not matched');
   const levels=gemLevels(record);
   pane.innerHTML='<p>'+esc(record.coverage_note)+'</p>'+(levels.length?'<div class="gem-number-select"><label>Gem level <select aria-label="Gem level"><option value="all">All published levels</option>'+levels.map(n=>'<option value="'+n+'">'+n+'</option>').join('')+'</select></label></div>':'')+'<div class="gem-number-results">'+gemStatTable(record)+'</div>'+(record.properties.length?'<ul>'+record.properties.map(p=>'<li>'+esc(p.text)+' <small>('+esc(p.source)+')</small></li>').join('')+'</ul>':'')+'<p class="source-line">*Previous means the prior value identified by the source; an absent value is unknown, not zero. Only explicitly published levels are shown. No interpolated values or DPS estimates.</p>'+numericSourceLinks(record);
