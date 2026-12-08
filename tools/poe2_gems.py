@@ -22,7 +22,7 @@ INDEX = ROOT / "index.html"
 CATEGORIES = {"Skills", "Support Gems", "Unique Items", "Weapons", "Uniques & Items"}
 STATES = {"changed", "unchanged", "newly_disclosed", "removed", "reworked"}
 COVERAGE = {"partial", "complete"}
-VERSION = re.compile(r"^\d+\.\d+\.\d+(?:[a-z]+(?:\d+)?)?$", re.I)
+VERSION = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:([a-z]+)(\d+)?)?$", re.I)
 LEDGER = re.compile(r"(?m)^const DATA = (\{.*\});$")
 MANIFEST = re.compile(r"(?m)^const NUMERIC_DETAILS = (\{.*\});$")
 
@@ -71,6 +71,15 @@ def level(value):
     return value is None or (type(value) is int and value >= 0)
 
 
+def version_key(value):
+    major, minor, patch, suffix, serial = VERSION.fullmatch(value).groups()
+    return (
+        int(major), int(minor), int(patch),
+        (suffix or "").casefold(),
+        int(serial) if serial is not None else -1,
+    )
+
+
 def safe_source(source, ver):
     require(isinstance(source, dict), "Source must be an object")
     for k in ("id", "section", "passage", "url"):
@@ -97,9 +106,6 @@ def validate_snapshot(snapshot, ver):
     source_ids = [safe_source(s, ver) for s in sources]
     require(len(source_ids) == len(set(source_ids)), "Duplicate source ID")
     source_map = {s["id"]: s for s in sources}
-    if snapshot["coverage"] == "complete":
-        require(any(s["scope"] == "full-properties" and s["version"] == ver for s in sources),
-                "Complete requires reviewed full-property source, not merely patch deltas")
     stats = snapshot.get("stats")
     props = snapshot.get("properties")
     require(isinstance(stats, list) and isinstance(props, list) and bool(stats or props), "No properties to publish")
@@ -117,9 +123,13 @@ def validate_snapshot(snapshot, ver):
                 "Current stat requires a matching current source")
         if "previous_source" in s:
             baseline = source_map.get(s["previous_source"])
-            require(baseline is not None and baseline["scope"] == "historical-profile"
-                    and baseline["version"] != ver and s["previous"] is not None,
-                    "Previous source must be a separate historical version")
+            require(
+                baseline is not None
+                and baseline["scope"] == "historical-profile"
+                and version_key(baseline["version"]) < version_key(ver)
+                and s["previous"] is not None,
+                "Previous source must be an earlier historical version",
+            )
         else:
             require(s["previous"] is None or source_map[s["source"]]["scope"] == "patch-delta",
                     "Prior values need explicit patch-delta evidence or a separately cited baseline")
@@ -142,6 +152,17 @@ def validate_snapshot(snapshot, ver):
                 and source_map[p["source"]]["version"] == ver
                 and source_map[p["source"]]["scope"] != "historical-profile",
                 "Property missing current-version source")
+
+    if snapshot["coverage"] == "complete":
+        require(
+            any(
+                s["current"] is not None
+                and source_map[s["source"]]["scope"] == "full-properties"
+                for s in stats
+            )
+            or any(source_map[p["source"]]["scope"] == "full-properties" for p in props),
+            "Complete requires a current value or property cited to a full-properties source",
+        )
 
 
 def validate_bundle(bundle, ver, entries):
@@ -301,6 +322,72 @@ def emit_public_profiles(root):
     print(f"PASS: {count} independently fetchable game profiles generated")
 
 
+def source_regression_test():
+    def reject(snapshot, version, expected):
+        try:
+            validate_snapshot(snapshot, version)
+        except ValueError as error:
+            if str(error) == expected:
+                return
+            raise AssertionError(f"Expected {expected!r}, got {str(error)!r}") from error
+        raise AssertionError(f"Expected rejection: {expected}")
+
+    ver = "1.0.0a2"
+    full = {
+        "id": "full", "kind": "mirror", "scope": "full-properties",
+        "version": ver, "observed": "2026-12-08", "publication_date": None,
+        "url": "https://example.invalid/gem-card", "section": "Synthetic gem card",
+        "passage": "Test-only level and quality properties.",
+    }
+    delta = dict(full, id="delta", scope="patch-delta")
+    prior = dict(full, id="prior", scope="historical-profile", version="1.0.0a")
+    stat = {
+        "key": "additional-projectiles", "label": "Additional projectiles",
+        "unit": "number", "modifier": "flat", "component": "main", "condition": "",
+        "level": 20, "quality": 0, "source": "delta",
+        "previous": None, "current": 0, "state": "newly_disclosed",
+    }
+    partial = {
+        "coverage": "partial", "coverage_note": "Synthetic fixture only",
+        "sources": [full, delta, prior], "stats": [stat], "properties": [],
+    }
+    complete = dict(partial, coverage="complete")
+    missing_full = (
+        "Complete requires a current value or property cited to a full-properties source"
+    )
+
+    validate_snapshot(partial, ver)
+    reject(complete, ver, missing_full)
+    validate_snapshot(dict(complete, stats=[dict(stat, source="full")]), ver)
+    validate_snapshot(dict(complete, stats=[], properties=[
+        {"text": "Requires a bow.", "source": "full"},
+    ]), ver)
+    removed = dict(stat, source="full", previous_source="prior",
+                   previous=1, current=None, state="removed")
+    reject(dict(complete, stats=[removed]), ver, missing_full)
+
+    changed = dict(stat, previous=1, previous_source="prior", state="changed")
+    cases = [
+        ("0.5.10", "0.5.9", True),
+        ("0.5.9", "0.5.10", False),
+        ("1.10.0", "1.9.0", True),
+        ("1.0.0a", "1.0.0", True),
+        ("1.0.0", "1.0.0a", False),
+        ("1.0.0b", "1.0.0a10", True),
+        ("1.0.0a10", "1.0.0a2", True),
+        ("1.0.0a2", "1.0.0a10", False),
+        ("1.0.0a2", "1.0.0A2", False),
+    ]
+    for current_version, prior_version, allowed in cases:
+        snapshot = dict(partial, stats=[changed], sources=[
+            dict(delta, version=current_version), dict(prior, version=prior_version),
+        ])
+        if allowed:
+            validate_snapshot(snapshot, current_version)
+        else:
+            reject(snapshot, current_version, "Previous source must be an earlier historical version")
+
+
 def stress_test():
     """Exercise the real merge path on a disposable copy, never on live data."""
     import contextlib
@@ -410,6 +497,7 @@ if __name__ == "__main__":
     if args.check:
         check_all(INDEX.read_text(encoding="utf-8"))
         self_test()
+        source_regression_test()
         stress_test()
     else:
         merge(args.merge)
