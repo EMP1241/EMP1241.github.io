@@ -166,7 +166,7 @@ assert.ok(call('isPendingProperties',entries.get('p100-sup-new-elemental-penetra
 assert.ok(!entries.get('p100-sup-new-elemental-penetration').references.some(r=>r.kind==='verified'));
 console.log('PASS: corrected patch details; missing full support properties stay pending and passive record is not linked.');
 
-const globalVerdicts=html.slice(html.indexOf('data-vgroup="global"'),html.indexOf('id="count-global"'));
+const globalVerdicts=html.slice(html.indexOf('<div class="chip-row" data-vgroup="global"'),html.indexOf('id="count-global"'));
 assert.equal((globalVerdicts.match(/<button type="button" class="chip/g)||[]).length,7);
 assert.equal((globalVerdicts.match(/aria-pressed="true"/g)||[]).length,1);
 assert.match(html,/<select id="cat-global" aria-label="Patch category"/);
