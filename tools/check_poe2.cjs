@@ -134,3 +134,28 @@ assert.match(call('gemFilterControls',choices),/Gem quality/);
 assert.match(call('gemFilterControls',choices),/condition:Infused/);
 assert.doesNotMatch(call('gemFilterControls',{stats:[{level:5,quality:null,condition:''}]}),/Gem quality|Condition/);
 console.log('PASS: ten first-session guides and exact quality/condition controls, including zero and unknown quality.');
+
+const searchCode=code.slice(code.indexOf('const ledgerSearchIndex'),code.indexOf('// A watchlist is a private'));
+const searchCtx=vm.createContext({});
+vm.runInContext(searchCode,searchCtx);
+const eligibleSearch=data.entries.filter(e=>e.ver==='1.0.0');
+const actualSearch=q=>{
+ const {scores,typoFallback}=searchCtx.scoresForLedgerSearch(eligibleSearch,searchCtx.normalizeLedgerSearch(q));
+ return {typoFallback,names:eligibleSearch.filter(e=>scores.has(e.id)).sort((a,b)=>scores.get(b.id)-scores.get(a.id)).map(e=>e.entity)};
+};
+for(const [q,name] of Object.entries({"Projectile Acceleration II":"Phasing","Projectile Deceleration II":"Heavy Projectiles II","Bleed 2":"Bleed II","Armor Break 1":"Armour Break I","1 Armour Break":"Armour Break I","Ice Bite 2":"Ice Bite II","Impaling Blade II":"Impaling Blade II","Impaling Blade 2":"Impaling Blade II"})) {
+ assert.deepEqual(actualSearch(q),{typoFallback:false,names:[name]},q);
+}
+assert.ok(actualSearch('Fan the Flames').names.includes('Fan the Flames I'));
+assert.ok(actualSearch('Fan the Flames').names.includes('Fan the Flames II'));
+assert.ok(actualSearch('Shockburst Rounds').names.includes('Galvanic Rounds'));
+assert.ok(actualSearch('Gemling Ark').typoFallback);
+assert.ok(actualSearch('Frost Wlal').typoFallback);
+console.log('PASS: old names, exact support variants, numeric shorthand and generic/fuzzy search remain distinct.');
+
+assert.deepEqual(actualSearch('Fan the Flames 2').names,['Fan the Flames II','Fan the Flames — cooldown charges']);
+
+for (const [q,id] of Object.entries({"Molten Tenet":"p100-gear-unique-infernoclasp","The Biting Gale":"p100-gear-unique-kingsguard","Rune of Acrobatics":"p100-checked-rune-of-liberation","Ruzhan’s Trap":"p100-new-ruzhans-gambit","Ruzhan’s Gambit":"p100-new-ruzhans-gambit"})) {
+ const {scores}=searchCtx.scoresForLedgerSearch(eligibleSearch,searchCtx.normalizeLedgerSearch(q));
+ assert.equal(scores.get(id),950,q);
+}
