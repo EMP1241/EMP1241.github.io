@@ -1534,7 +1534,7 @@ function entityAnchor(ref,label,compact=false){
  return '<a class="entity-link'+(compact?' entity-inline':'')+'" href="'+esc(ref.url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(title)+'" onclick="event.stopPropagation()">'+esc(label||ref.name)+' <span aria-hidden="true">↗</span></a>';
 }
 const referenceNames=Object.keys(DATA.reference_names||{}).filter(n=>n.includes(" ")||/^(Cyclone|Earthquake|Earthshatter|Boneshatter|Earthrend|Sandblast|Perforate|Fireball|Flameblast|Comet|Vampirism|Muster|Mageblood|Facebreaker|Loreweave|Temporalis|Abyssus|Windripper|Snipe|Volcano|Pounce|Parry|Skitterbots|Daggers|Crossbows|Talismans|Quarterstaves|Spears|Bucklers|Sceptres|Staves|Wands|Foci|Quivers|Charms|Jewels)$/.test(n)).sort((a,b)=>b.length-a.length);
-const escapeNameRegex=t=>t.replace(/[.*+?^$(){}|[\]\\]/g,"\\function showToast(msg) {");
+const escapeNameRegex=t=>t.replace(/[.*+?^$(){}|[\]\\]/g,"\\$&");
 const entityNameRegex=referenceNames.length?new RegExp("(^|[^\\p{L}\\p{N}])("+referenceNames.map(escapeNameRegex).join("|")+")(?![\\p{L}\\p{N}])","gu"):null;
 function linkedNames(t,skip){
  const str=String(t??"");
