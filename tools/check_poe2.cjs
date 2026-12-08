@@ -188,3 +188,16 @@ assert.equal(verdictTally.byPatch['1.0.0'].REMOVED,fullVersion.filter(r=>call('i
 assert.equal(call('ledgerVerdict',entries.get('p100-checked-arc')),'MIXED');
 assert.ok(actualSearch('Frantic Rapid Attacks').names.some(n=>/Rapid Attacks/.test(n)));
 console.log('PASS: unresolved records keep their IDs and search aliases, but are excluded from directional filters and chart totals.');
+
+for (const family of ['Chain','Double Barrel']) {
+ for (const [i,roman] of ['I','II','III'].entries()){
+  const name=family+' '+roman;
+  assert.deepEqual(actualSearch(name),{typoFallback:false,names:[name]});
+  assert.deepEqual(actualSearch(family+' '+String(i+1)),{typoFallback:false,names:[name]});
+  const row=eligibleSearch.find(e=>e.entity===name);
+  assert.ok(call('isChecked',row));
+  assert.equal(call('numericCoverage',row),'');
+  assert.ok(row.references.some(r=>r.kind==='patch'));
+ }
+}
+console.log('PASS: six individual Chain and Double Barrel patch notes resolve without claiming full gem data.');
