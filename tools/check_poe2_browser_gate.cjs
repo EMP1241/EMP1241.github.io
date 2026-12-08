@@ -99,6 +99,11 @@ async function main(){
    assert.equal(await pages.getAttribute('aria-expanded'),'true');
    await page.waitForFunction(()=>document.activeElement.matches('#sidebar button[data-page="overview"]'),null,{timeout:2000}).catch(()=>{});
    const opened=await observe();
+   if(opened.page!=='overview')console.log(JSON.stringify({drawerDiagnostic:await page.evaluate(()=>{
+    const sidebar=document.getElementById('sidebar'), toggle=document.getElementById('mobile-pages-toggle'), target=sidebar.querySelector('.nav-link.active')||sidebar.querySelector('.nav-link');
+    const before={sidebarClass:sidebar.className,sidebarVisibility:getComputedStyle(sidebar).visibility,targetVisibility:getComputedStyle(target).visibility,targetPage:target.dataset.page,targetDisabled:target.disabled,toggleRects:toggle.getClientRects().length,focusBefore:document.activeElement.outerHTML.slice(0,175),targetRect:target.getBoundingClientRect().toJSON(),focusedDocument:document.hasFocus()};
+    target.focus();return {...before,focusAfter:document.activeElement.outerHTML.slice(0,175),setMobilePagesOpen:setMobilePagesOpen.toString()};
+   })}));
    await page.keyboard.press('Tab');
    const next=await observe();
    await page.keyboard.press('Escape');
