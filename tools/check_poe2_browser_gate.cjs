@@ -127,7 +127,7 @@ async function main(){
     await page.keyboard.press('Enter');
     await page.waitForURL(origin+guide+'#page=analytics');
     assert.equal(await pages.getAttribute('aria-expanded'),'false');
-    assert.equal(await page.locator('#page-analytics h2').evaluate(el=>document.activeElement===el),true);
+    assert.equal(await page.getByRole('heading',{name:/^For the curious: Patch history/}).evaluate(el=>document.activeElement===el),true);
    }
    return proof;
   }finally{await ctx.close();}
