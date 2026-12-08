@@ -74,6 +74,12 @@ const exactReferences = {
   'p100-sk-new-charged-slash':'https://poe2db.tw/us/Charged_Slash',
   'p100-sk-new-earthrend':'https://poe2db.tw/us/Earthrend',
   'p100-sk-new-engage':'https://poe2db.tw/us/Engage',
+  'p100-sup-sys1-catalysing-elements':'https://poe2db.tw/us/Catalysing_Elements',
+  'p100-sup-sys1-electromagnetism':'https://poe2db.tw/us/Electromagnetism',
+  'p100-sup-sys1-fan-the-flames-ii':'https://poe2db.tw/us/Fan_The_Flames_II',
+  'p100-sup-sys1-living-lightning-ii':'https://poe2db.tw/us/Living_Lightning_II',
+  'p100-sup-sys1-mana-flare':'https://poe2db.tw/us/Mana_Flare',
+  'p100-sup-sys1-static-shocks':'https://poe2db.tw/us/Static_Shocks',
   'p100-checked-arc':'https://poe2db.tw/us/Arc',
   'p100-sup-12-feeding-frenzy-ii':'https://poe2db.tw/us/Feeding_Frenzy_II'
 };
@@ -81,7 +87,7 @@ for (const [id, url] of Object.entries(exactReferences)) {
   const row = entries.get(id);
   assert.ok(row.references.some(r => r.kind === 'verified' && r.name === row.entity && r.url === url));
 }
-for (const id of ['p100-sk-new-cobra-lash','p100-sk-new-fire-trap','p100-sk-new-blood-rage','p100-sk-new','p100-sk-new-blade-conduit','p100-sk-new-echoing-strikes']) {
+for (const id of ['p100-sk-new-cobra-lash','p100-sk-new-fire-trap','p100-sk-new-blood-rage','p100-sk-new','p100-sk-new-blade-conduit','p100-sk-new-echoing-strikes','p100-sup-sys1-fan-the-flames-i','p100-sup-sys1-living-lightning-i']) {
   const row = entries.get(id);
   assert.ok(row, id);
   assert.ok(!row.references.some(r => r.kind === 'verified'), id + ' has no verified player-facing gem card');
