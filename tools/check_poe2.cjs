@@ -111,3 +111,26 @@ for (const text of ['Future GemTest', 'Arc Lightning', 'Future GemXName', 'Other
  assert.doesNotMatch(literalCtx.linkedNames(text), /<a /, text);
 }
 console.log('PASS: punctuation in future item names is matched literally; nearby wrong matches are not linked.');
+
+const playable = data.classes.filter(c=>c.casual);
+assert.equal(playable.length,10);
+assert.equal(new Set(playable.map(c=>c.casual.first_session)).size,10);
+assert.ok(playable.every(c=>c.casual.first_session && c.casual.first_session.length<180));
+assert.match(code,/linkedNames\(c\.casual\.first_session\)/);
+assert.match(code,/linkedNames\(cls\.casual\.first_session\)/);
+const choices={stats:[
+ {level:5,quality:0,condition:''},
+ {level:5,quality:20,condition:'Infused'},
+ {level:20,quality:20,condition:''},
+ {level:null,quality:null,condition:''},
+ {level:5,quality:20,condition:'all'}
+]};
+assert.equal(call('visibleGemStats',choices,'5','20','condition:Infused').length,1);
+assert.equal(call('visibleGemStats',choices,'5','0','all').length,1);
+assert.equal(call('visibleGemStats',choices,'all','20','condition:all').length,1);
+assert.equal(call('visibleGemStats',choices,'20','0','all').length,0);
+assert.equal(call('visibleGemStats',choices,'all','0','all')[0].quality,0);
+assert.match(call('gemFilterControls',choices),/Gem quality/);
+assert.match(call('gemFilterControls',choices),/condition:Infused/);
+assert.doesNotMatch(call('gemFilterControls',{stats:[{level:5,quality:null,condition:''}]}),/Gem quality|Condition/);
+console.log('PASS: ten first-session guides and exact quality/condition controls, including zero and unknown quality.');
