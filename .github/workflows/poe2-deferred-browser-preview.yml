@@ -27,5 +27,6 @@ jobs:
           /tmp/poe2-browser-proof/node_modules/.bin/playwright install chromium
       - name: Verify deferred home, exact routes and failure recovery
         env:
+          KOC_PROFILE: '1'
           PLAYWRIGHT_MODULE: /tmp/poe2-browser-proof/node_modules/playwright
         run: node tools/check_poe2_deferred_browser.cjs /tmp/poe2-preview-proof
