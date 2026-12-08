@@ -44,4 +44,34 @@ Do not publish this split unchanged. Next experiment: keep the homepage data gen
 
 ### Compatibility budget
 
-Run the same estimator with `--compatible` to also include the whole class dataset, all reference names, dated untouched notes, and a route map for every current ID with alias/withdrawn dictionaries. The measured candidate is **34,167 gzip bytes** instead of 134,619 for full ledger data (~75% less); the 7,589-byte result is the overview-only strategy, not the same compatibility budget. This still does not measure page or browser timing. The correct next step is a preview that respects these dependencies with zero initial full-ledger requests.
+Run the same estimator with `--compatible` to also include the whole class dataset, all reference names, dated untouched notes, and a route map for every current ID with alias/withdrawn dictionaries. The measured candidate is **34,167 gzip bytes** instead of 134,619 for full ledger data (~75% less); the 7,589-byte result is the overview-only strategy, not the same compatibility budget. This still does not measure page or browser timing. The opt-in deferred preview below now tests that design against the guide's real data.
+
+
+## Opt-in deferred ledger preview
+
+The previous section is a data estimate. The new proof of concept emits an actual guide and waits to fetch its revision-checked full ledger until an entry or ledger view needs it. It is deliberately not wired into the production Pages workflow or served from a public path.
+
+```bash
+tmp=$(mktemp -d)
+node tools/prototype_poe2_deferred.cjs docs/poe2 "$tmp/guide"
+node tools/check_poe2_deferred_preview.cjs docs/poe2/index.html
+```
+
+Use a valid built guide as input if evaluating the numerical gem drawers. Run the preview over HTTPS or a local loopback origin for browser digest verification; do not open the file directly.
+
+Measured with Node against production source commit `2b5da41ccdee2c9e25d31fab4d5c40da99eda0e9`:
+
+| Core artifact | Bytes | Estimated gzip |
+| --- | ---: | ---: |
+| Regular guide HTML | 1,179,147 | 191,833 |
+| Preview HTML (20 bootstrap rows, all route IDs) | 407,540 | 94,786 |
+| Deferred full ledger (1,147 rows) | 842,846 | 112,567 |
+
+Initial core payload fell 50.6%; loading both core files on a cold visit costs about 8.1% more compressed bytes. Neither is a page timing or cache measurement. Node checks passed deterministic generation, matching homepage highlights, stable IDs and aliases, no pre-request from overview/analytics/classes in the loader, one shared request, cancellation of late navigation, HTTP and digest rejection, and retry. Browser acceptance remains to be run: home and class route parity, 320/390 widths, a direct legacy link, tab/keyboard focus across async navigation, search, watchlist, slow network, and rollback. No publish recommendation until then.
+
+## Official GGG data inputs
+
+- [Official API reference](https://www.pathofexile.com/developer/docs/reference) and [data export list](https://www.pathofexile.com/developer/docs/data) do not document a full active/support gem or unique-property database. Continue ingesting versioned, verified patch sources, not undocumented calls.
+- [Official PoE 2 passive-tree repository](https://github.com/grindinggear/poe2-skilltree-export) is a separate public versioned source, not an OAuth requirement. The verified `bd87e65` ref represents 0.5.5, not 1.0; pin a confirmed matching ref and retain release/commit provenance when 1.0 lands.
+- [Currency Exchange](https://www.pathofexile.com/developer/docs/reference#currencyexchange) has a public PoE 2 historical hourly feed. Consider a separate optional build-time or cached widget, never as a gem-stat source or a dependency for loading the guide.
+- [GGG developer onboarding](https://www.pathofexile.com/developer/docs/index#gettingstarted) says new application registration is not being processed. If that changes, assess the actual reader benefit of linking an account before adding any auth backend. Never place secrets in GitHub Pages or the repository.
