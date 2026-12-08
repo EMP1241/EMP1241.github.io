@@ -159,3 +159,9 @@ for (const [q,id] of Object.entries({"Molten Tenet":"p100-gear-unique-infernocla
  const {scores}=searchCtx.scoresForLedgerSearch(eligibleSearch,searchCtx.normalizeLedgerSearch(q));
  assert.equal(scores.get(id),950,q);
 }
+
+assert.equal(entries.get('p100-support-review-overamplification').delta,'Renamed from Overcharge');
+assert.match(entries.get('p100-mech-10').detail,/immediately after you free the Hooded One/);
+assert.ok(call('isPendingProperties',entries.get('p100-sup-new-elemental-penetration')));
+assert.ok(!entries.get('p100-sup-new-elemental-penetration').references.some(r=>r.kind==='verified'));
+console.log('PASS: corrected patch details; missing full support properties stay pending and passive record is not linked.');
