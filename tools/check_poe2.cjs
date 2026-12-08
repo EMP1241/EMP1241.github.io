@@ -64,12 +64,20 @@ console.log('PASS: guide JS syntax, 7 pages, pagination 25, stable IDs, pending 
 })().catch(err=>{ console.error(err);process.exitCode=1; });
 
 const exactReferences = {
+  'p100-sk-new-blade-vortex':'https://poe2db.tw/us/Blade_Vortex',
+  'p100-sk-new-viper-strike':'https://poe2db.tw/us/Viper_Strike',
+  'p100-sk-new-whirling-blades':'https://poe2db.tw/us/Whirling_Blades',
   'p100-checked-arc':'https://poe2db.tw/us/Arc',
   'p100-sup-12-feeding-frenzy-ii':'https://poe2db.tw/us/Feeding_Frenzy_II'
 };
 for (const [id, url] of Object.entries(exactReferences)) {
   const row = entries.get(id);
   assert.ok(row.references.some(r => r.kind === 'verified' && r.name === row.entity && r.url === url));
+}
+for (const id of ['p100-sk-new-cobra-lash','p100-sk-new-fire-trap','p100-sk-new-blood-rage']) {
+  const row = entries.get(id);
+  assert.ok(row, id);
+  assert.ok(!row.references.some(r => r.kind === 'verified'), id + ' has no verified player-facing gem card');
 }
 assert.match(code, /Exact database link pending verification/);
 assert.doesNotMatch(code, /candidates\.map\(r=>entityAnchor/);
