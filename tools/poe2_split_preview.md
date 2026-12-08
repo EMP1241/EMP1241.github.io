@@ -84,3 +84,17 @@ Measured transfer from the built browser fixture: 191,966 to 94,919 gzip bytes f
 - [Official PoE 2 passive-tree repository](https://github.com/grindinggear/poe2-skilltree-export) is a separate public versioned source, not an OAuth requirement. The verified `bd87e65` ref represents 0.5.5, not 1.0; pin a confirmed matching ref and retain release/commit provenance when 1.0 lands.
 - [Currency Exchange](https://www.pathofexile.com/developer/docs/reference#currencyexchange) has a public PoE 2 historical hourly feed. Consider a separate optional build-time or cached widget, never as a gem-stat source or a dependency for loading the guide.
 - [GGG developer onboarding](https://www.pathofexile.com/developer/docs/index#gettingstarted) says new application registration is not being processed. If that changes, assess the actual reader benefit of linking an account before adding any auth backend. Never place secrets in GitHub Pages or the repository.
+
+## Direct-entry bundle sizing (draft)
+
+`node tools/estimate_poe2_entry_bundles.cjs docs/poe2/index.html` measures deterministic hash partitioning over every canonical row. An optional fresh output path emits the 32 bundles and compact digest manifest. Generation checks every row round-trips unchanged, is in the correct bundle, and exists exactly once.
+
+Source snapshot for comparable sizes: `2b5da41ccdee2c9e25d31fab4d5c40da99eda0e9`. The 1.0.0 patch alone holds 920 of 1,147 entries and 720,161 of 842,823 raw entry-array bytes (~85%). That makes per-patch partitioning a poor first step for popular launch links.
+
+| Number of bundles | Home HTML + manifest (gzip) | Feeding Frenzy II path (gzip) | Largest direct-entry path (gzip) |
+| --- | ---: | ---: | ---: |
+| 16 | 95,769 B | 105,794 B | 109,245 B |
+| 32 | 96,590 B | 101,835 B | 104,662 B |
+| 64 | 98,117 B | 101,623 B | 102,919 B |
+
+Start with 32: it stays inside both draft goals (98 KB homepage, 110 KB total direct link) even for the largest entry bundle. The 64-bundle plan saves very little on the example and exceeds the 98 KB homepage budget. These estimates include the digest manifest, but not additional preview UI code or numerical JSON. Runtime lookup, a reusable entry view, historical/alias links, asynchronous focus, and two-generation stale/retry behavior still need implementation and Chromium acceptance. Keep the full ledger for explicit Archive/Search/matching, not as a background follow-on from a shared entry.
