@@ -67,7 +67,16 @@ Measured with Node against production source commit `2b5da41ccdee2c9e25d31fab4d5
 | Preview HTML (20 bootstrap rows, all route IDs) | 407,540 | 94,786 |
 | Deferred full ledger (1,147 rows) | 842,846 | 112,567 |
 
-Initial core payload fell 50.6%; loading both core files on a cold visit costs about 8.1% more compressed bytes. Neither is a page timing or cache measurement. Node checks passed deterministic generation, matching homepage highlights, stable IDs and aliases, no pre-request from overview/analytics/classes in the loader, one shared request, cancellation of late navigation, HTTP and digest rejection, and retry. Browser acceptance remains to be run: home and class route parity, 320/390 widths, a direct legacy link, tab/keyboard focus across async navigation, search, watchlist, slow network, and rollback. No publish recommendation until then.
+Initial core payload fell 50.6%; loading both core files on a cold visit costs about 8.1% more compressed bytes. Neither is a page timing or cache measurement. Node checks passed deterministic generation, matching homepage highlights, stable IDs and aliases, no pre-request from overview/analytics/classes in the loader, one shared request, cancellation of late navigation, HTTP and digest rejection, and retry. [Isolated Chromium acceptance](https://github.com/EMP1241/EMP1241.github.io/actions/runs/48175682235) passed home parity and 320/390 widths, no full ledger fetch on Home/Classes/Analytics, a direct gem link, watchlist persistence, entry into Search/Archive, cancellation of delayed navigation, and exact-route retry. Async keyboard focus and a preview-specific multi-generation rollback check remain open.
+
+[Cold-load profile](https://github.com/EMP1241/EMP1241.github.io/actions/runs/48175873595): 390 CSS px, 150 ms emulated latency, 200,000 bytes/sec down, 4x CPU slowdown, fresh browser context and caching disabled, three alternating runs per route. The fixture serves gzip on loopback and blocks external assets. Readiness is the first visible Latest note amendments link or the requested gem's numerical drawer summary (not the numerical response).
+
+| Route | Regular guide median | Preview median | Change |
+| --- | ---: | ---: | ---: |
+| Home | 1,475 ms | 912 ms | 563 ms faster |
+| Direct Feeding Frenzy II link | 1,579 ms | 2,244 ms | 665 ms slower |
+
+Measured transfer from the built browser fixture: 191,966 to 94,919 gzip bytes for HTML, plus 112,567 bytes only on ledger routes. Keep this in draft: a useful homepage win does not justify a cold direct-link regression. Next investigate a smaller patch/entry payload while preserving exact hash links and global search. These are lab readouts, not real-device or production-CDN measurements.
 
 ## Official GGG data inputs
 
