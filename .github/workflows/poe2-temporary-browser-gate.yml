@@ -1,7 +1,6 @@
 name: PoE2 temporary browser gate
 on:
-  push:
-    branches: [poe2/dex-browser-gate-preview-20261208]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
