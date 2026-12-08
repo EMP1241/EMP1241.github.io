@@ -105,7 +105,7 @@ async function main(){
    assert.equal(await pages.getAttribute('aria-expanded'),'false');
    const proof={amendments,amendmentNext,opened,next,closed};
    console.log(JSON.stringify({width,proof}));
-   if(true){
+   if(false){
     assert.notEqual(amendments.summary,'note-revisions-1.0.0');
     assert.equal(opened.id,'mobile-pages-toggle');
    }else{
