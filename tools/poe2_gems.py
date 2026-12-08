@@ -112,9 +112,14 @@ def validate_snapshot(snapshot, ver):
         require("level" in s and "quality" in s and level(s["level"]) and level(s["quality"]), "Invalid gem level / quality")
         require(s.get("state") in STATES, "Invalid stat state")
         require("previous" in s and "current" in s and numeric(s["previous"]) and numeric(s["current"]), "Use finite numbers, ordered ranges or null")
-        require(s["source"] in source_map and source_map[s["source"]]["version"] == ver, "Missing or wrong-version current source")
+        require(s["source"] in source_map and source_map[s["source"]]["version"] == ver
+                and source_map[s["source"]]["scope"] != "historical-profile",
+                "Current stat requires a matching current source")
         if "previous_source" in s:
-            require(s["previous_source"] in source_map and s["previous"] is not None, "Invalid previous source")
+            baseline = source_map.get(s["previous_source"])
+            require(baseline is not None and baseline["scope"] == "historical-profile"
+                    and baseline["version"] != ver and s["previous"] is not None,
+                    "Previous source must be a separate historical version")
         else:
             require(s["previous"] is None or source_map[s["source"]]["scope"] == "patch-delta",
                     "Prior values need explicit patch-delta evidence or a separately cited baseline")
@@ -134,7 +139,9 @@ def validate_snapshot(snapshot, ver):
         keys.add(key)
     for p in props:
         require(isinstance(p, dict) and text(p.get("text")) and p.get("source") in source_map
-                and source_map[p["source"]]["version"] == ver, "Property missing current-version source")
+                and source_map[p["source"]]["version"] == ver
+                and source_map[p["source"]]["scope"] != "historical-profile",
+                "Property missing current-version source")
 
 
 def validate_bundle(bundle, ver, entries):
@@ -256,6 +263,92 @@ def self_test():
     print("PASS: reject unmatched IDs, wrong entity, unsupported completeness, duplicate and invalid stats")
 
 
+def stress_test():
+    """Exercise the real merge path on a disposable copy, never on live data."""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+
+    html = INDEX.read_text(encoding="utf-8")
+    _, entries, _, match = ledger_and_manifest(html)
+    ver = "1.0.0"
+    candidates = [e for e in entries.values()
+                  if e["ver"] == ver and e["cat"] in {"Skills", "Support Gems"}]
+    require(len(candidates) >= 100, "Too few rows to exercise release-sized intake")
+    source = {"id": "fixture", "kind": "mirror", "scope": "full-properties",
+              "version": ver, "observed": "2026-12-08", "publication_date": None,
+              "url": "https://example.invalid/test-only",
+              "section": "Synthetic test", "passage": "Never publish these fixture values."}
+    records = {}
+    for e in candidates:
+        rows = [
+            {"key": key, "label": key, "unit": "number",
+             "modifier": "flat", "component": "base", "condition": "",
+             "level": lev, "quality": qual, "previous": None,
+             "current": lev + qual, "state": "newly_disclosed", "source": "fixture"}
+            for lev in range(1, 21) for qual in (0, 20)
+            for key in ("damage", "cost", "duration")
+        ]
+        records[e["id"]] = {"entity": e["entity"], "category": e["cat"],
+                            "coverage": "partial", "coverage_note": "Synthetic test only",
+                            "stats": rows, "properties": [], "sources": [source]}
+    sample = next(iter(records))
+    envelope = {"schema_version": 1, "version": ver, "records": records}
+
+    def verify(ok, problem):
+        if not ok:
+            raise AssertionError(problem)
+
+    with tempfile.TemporaryDirectory(prefix="poe2-gem-test-") as folder:
+        root = Path(folder)
+        index = root / "index.html"
+        index.write_text(html[:match.start(1)] + "{}" + html[match.end(1):], encoding="utf-8")
+        (root / "data").mkdir()
+        target = root / "data" / f"gem-details-{ver}.json"
+        batch = root / "synthetic-batch.json"
+        batch.write_text(json.dumps(envelope), encoding="utf-8")
+        with patch.multiple(__name__, ROOT=root, INDEX=index), contextlib.redirect_stdout(io.StringIO()):
+            merge(batch)
+            first = parse(target.read_text(encoding="utf-8"))
+            verify(len(first["records"]) == len(records), "Batch lost or duplicated profiles")
+            verify(LEDGER.search(index.read_text(encoding="utf-8"))[1] == LEDGER.search(html)[1],
+                   "Numerical batch edited the patch ledger")
+            before = (index.read_bytes(), target.read_bytes())
+            merge(batch)
+            verify(before == (index.read_bytes(), target.read_bytes()), "Identical reimport changed files")
+
+            revised = copy.deepcopy(records[sample])
+            revised["stats"][0]["current"] += 1
+            batch.write_text(json.dumps({**envelope, "records": {sample: revised}}), encoding="utf-8")
+            merge(batch)
+            after = parse(target.read_text(encoding="utf-8"))
+            history = after["records"][sample]["history"]
+            verify(after["revision"] == first["revision"] + 1
+                   and len(history) == 1
+                   and history[0]["stats"][0] == first["records"][sample]["stats"][0],
+                   "Revision did not preserve the prior snapshot")
+            before = (index.read_bytes(), target.read_bytes())
+
+            for invalid_source, prior in [({**source, "version": "0.5.5"}, False),
+                                          ({**source, "scope": "historical-profile"}, False),
+                                          (source, True)]:
+                invalid = copy.deepcopy(revised)
+                invalid["sources"] = [invalid_source]
+                if prior:
+                    invalid["stats"][0].update(state="changed", previous=0, previous_source="fixture")
+                batch.write_text(json.dumps({**envelope, "records": {sample: invalid}}), encoding="utf-8")
+                try:
+                    merge(batch)
+                except ValueError:
+                    pass
+                else:
+                    raise AssertionError("Invalid source or unsupported prior passed merge")
+                verify(before == (index.read_bytes(), target.read_bytes()), "Rejected merge changed files")
+    print(f"PASS: {len(records)} synthetic profiles, {len(records) * 120:,} stat rows; "
+          "ledger preserved, repeat import byte-stable, revision preserved, rejected batches wrote nothing")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
@@ -265,5 +358,6 @@ if __name__ == "__main__":
     if args.check:
         check_all(INDEX.read_text(encoding="utf-8"))
         self_test()
+        stress_test()
     else:
         merge(args.merge)
