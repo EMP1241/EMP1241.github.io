@@ -62,3 +62,16 @@ console.log('PASS: guide JS syntax, 7 pages, pagination 25, stable IDs, pending 
  assert.deepEqual(calls,Array(2).fill('./data/gem-profile-assets/'+ver+'/'+id+'.json?rev='+spec.revision));
  console.log('PASS: published drawers load one profile, reject mismatches and retry/cache correctly.');
 })().catch(err=>{ console.error(err);process.exitCode=1; });
+
+const exactReferences = {
+  'p100-checked-arc':'https://poe2db.tw/us/Arc',
+  'p100-sup-12-feeding-frenzy-ii':'https://poe2db.tw/us/Feeding_Frenzy_II'
+};
+for (const [id, url] of Object.entries(exactReferences)) {
+  const row = entries.get(id);
+  assert.ok(row.references.some(r => r.kind === 'verified' && r.name === row.entity && r.url === url));
+}
+assert.match(code, /Exact database link pending verification/);
+assert.doesNotMatch(code, /candidates\.map\(r=>entityAnchor/);
+assert.match(code, /r\.kind==='verified'&&r\.name===entry\.entity/);
+console.log('PASS: sample drawers have exact verified PoE2DB destinations; guessed catalogue links are not clickable.');
