@@ -558,6 +558,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 #patch-note-revisions .note-revision-roll summary{flex-wrap:wrap;gap:5px}
 #patch-note-revisions .cheat-list{margin:8px 0}
 @media(max-width:600px){.home-update-actions{width:100%}.home-update-actions .btn{flex:1 1 auto;justify-content:center}#patch-note-revisions .note-revision-roll summary{white-space:normal}}
+
+.watchlist-summary{color:var(--gold);font-family:var(--mono);font-size:11px;font-weight:600;white-space:normal}
+.watchlist-body{display:grid;gap:9px}
+.watchlist-body p{margin:0;overflow-wrap:anywhere}
+.watchlist-form{display:grid;gap:5px}
+.watchlist-form label{font-size:13px;color:var(--text-primary);font-weight:600}
+.watchlist-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.watchlist-actions .search-input{flex:1 1 240px;min-width:0}
+.watchlist-actions .btn,.watchlist-topics .btn{min-height:44px;white-space:normal}
+.watchlist-topics{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.watchlist-topics .btn{max-width:100%;overflow-wrap:anywhere;text-align:left}
+.watchlist-topics .btn span{color:var(--text-secondary)}
+.watchlist-save[aria-pressed="true"],#watchlist-filter[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.watchlist-save{min-height:36px;white-space:normal}
+#build-watchlist summary{gap:8px;flex-wrap:wrap}
+#build-watchlist :focus-visible,.watchlist-save:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:600px){.watchlist-actions .search-input{flex-basis:100%;width:100%}.watchlist-actions .btn{flex:1 1 auto;justify-content:center}.watchlist-save{min-height:44px}.watchlist-topics .btn{justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -996,6 +1013,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 
       <section class="release-panel" id="release-timeline" aria-label="Full release patch history"></section>
       <section class="release-panel" id="patch-note-revisions" aria-label="Dated patch-note amendments" hidden></section>
+      <details class="roll-box" id="build-watchlist">
+        <summary><span>My build watchlist <span id="watchlist-summary" class="watchlist-summary"></span></span><span class="roll-cue"></span></summary>
+        <div class="roll-body watchlist-body">
+          <p>Don't feel like digging through every patch? Save the skills, gear and Ascendancy you actually use. We'll look for those names and terms in the indexed patch changes.</p>
+          <form class="watchlist-form" id="watchlist-form">
+            <label for="watchlist-input">What do you want to watch?</label>
+            <div class="watchlist-actions"><input type="text" class="search-input" id="watchlist-input" maxlength="120" placeholder="e.g. Gas Grenade, Crossbows, Gemling Legionnaire" autocomplete="off"><button type="submit" class="btn btn-gold">Add to watchlist</button></div>
+          </form>
+          <div id="watchlist-topics" class="watchlist-topics" aria-label="Saved watchlist topics"></div>
+          <p id="watchlist-count" class="release-notes" aria-live="polite"></p>
+          <div class="watchlist-actions"><button type="button" class="btn btn-gold" id="watchlist-filter" aria-pressed="false">Show my matches</button><button type="button" class="btn" id="watchlist-clear">Clear saved topics</button></div>
+          <p id="watchlist-status" class="plan-status" role="status"></p>
+          <p id="watchlist-storage" class="release-notes">Saved on this browser only. No account or tracking.</p>
+          <p class="release-notes">Matches are a reading shortcut, not a build analysis. Changes that affect your character may not mention your saved terms. Check the actual notes before changing your build.</p>
+        </div>
+      </details>
       <details class="roll-box media-drawer"><summary><span>Watch trailers / view official artwork</span><span class="roll-cue"></span></summary><div class="media-strip"><div class="media-card">
   <a class="media-img-link" href="https://www.youtube.com/watch?v=NVLdP41VBfk" target="_blank" rel="noopener" title="Conquerors of Wraeclast Official Trailer (Grinding Gear Games · Official YouTube)">
     <img src="https://i.ytimg.com/vi/NVLdP41VBfk/maxresdefault.jpg" alt="Conquerors of Wraeclast Official Trailer" loading="lazy"  decoding="async" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src=this.src.replace('maxresdefault.jpg','hqdefault.jpg')}else{this.onerror=null;this.style.display='none'}">
@@ -1752,6 +1785,7 @@ function setVerdictChip(viewKey, verdict, el) {
 
 function resetPageFilters(viewKey) {
   pageVerdicts[viewKey] = 'ALL';
+  if(viewKey==='p100')watchOnly=false;
   const s = document.getElementById('search-' + viewKey);
   if (s) s.value = '';
   const c = document.getElementById('cat-' + viewKey);
@@ -1785,7 +1819,8 @@ function renderHomePatchStatus(){
  const revised=DATA.entries.filter(e=>isFullReleaseVersion(e.ver)&&e.notes_revision?.date).sort((a,b)=>b.notes_revision.date.localeCompare(a.notes_revision.date)||comparePatchVersions(a,b));
  const top=revised[0],n=top?revised.filter(e=>e.ver===top.ver&&e.notes_revision.date===top.notes_revision.date).length:0;
  const noteText=top?`Latest indexed note amendments: ${esc(top.ver)} · ${esc(releaseDay({release_date:top.notes_revision.date}))} · ${n} ${n===1?"record":"records"}`:"No dated amendments indexed yet; check the source notes for completeness.";
- panel.innerHTML=`<div class="release-current"><div><span class="release-eyebrow">LATEST INDEXED PATCH</span><h3>${esc(pm.ver)} · ${esc(pm.name)}</h3><div class="release-date">${esc(releaseDateLabel(pm))}</div><div class="release-notes">${esc(noteText)}</div></div><div class="home-update-actions"><a class="btn btn-gold" href="#patch=${esc(pm.ver)}" onclick="jumpToPatchVersion('${esc(pm.ver)}');return false">Read patch changes →</a>${top?`<a class="btn" href="#updates=${esc(top.ver)}" onclick="jumpToNoteRevisions('${esc(top.ver)}');return false">Latest note amendments →</a>`:""}</div></div>`;
+ panel.innerHTML=`<div class="release-current"><div><span class="release-eyebrow">LATEST INDEXED PATCH</span><h3>${esc(pm.ver)} · ${esc(pm.name)}</h3><div class="release-date">${esc(releaseDateLabel(pm))}</div><div class="release-notes">${esc(noteText)}</div></div><div class="home-update-actions"><a class="btn btn-gold" href="#patch=${esc(pm.ver)}" onclick="jumpToPatchVersion('${esc(pm.ver)}');return false">Read patch changes →</a>${top?`<a class="btn" href="#updates=${esc(top.ver)}" onclick="jumpToNoteRevisions('${esc(top.ver)}');return false">Latest note amendments →</a>`:""}<a class="btn" href="#watchlist" id="home-watchlist-link" onclick="jumpToWatchlist();return false">My build watchlist →</a></div></div>`;
+ refreshHomeWatchlistLink();
  const hero=document.getElementById("hero-patch-action");if(hero)hero.textContent=`What changed in ${pm.ver}? →`;
  const title=document.getElementById("latest-highlight-title");if(title)title.textContent=`${pm.ver} changes worth knowing`;
  const launch=document.getElementById("original-launch-reference"),launchLabel=document.getElementById("original-launch-label");
@@ -1887,6 +1922,175 @@ function ledgerSearchScore(e,q,tokens,allowTypo=false){
  if(tokens.every(t=>searchTokenMatches(index.nameWords,index.name,t)))return 400+tokens.filter(t=>index.nameWords.includes(t)).length*5;
  return tokens.filter(t=>searchTokenMatches(index.nameWords,index.name,t)).length*20;
 }
+
+// A watchlist is a private, local topic filter, not a build recommendation engine.
+// Stable entry IDs are resolved on load/match to preserve renamed and consolidated items.
+const WATCHLIST_KEY="emp1241-poe2-watchlist-v1";
+const WATCHLIST_LIMIT=20;
+let watchTopics=[],watchOnly=false,watchStorageOK=true,watchEpoch=0;
+let watchCompiled=[],watchMatchCache=new WeakMap();
+function watchResolveEntry(id){
+ if(typeof id!=="string")return null;
+ const seen=new Set();
+ while(DATA.entry_aliases?.[id]&&!seen.has(id)){seen.add(id);id=DATA.entry_aliases[id];}
+ return DATA.entries.find(e=>e.id===id)||null;
+}
+function cleanWatchTopic(value){
+ if(typeof value!=="string")return "";
+ const clean=value.trim().replace(/\s+/g," ").slice(0,120);
+ return /[a-z]{2}/i.test(normalizeLedgerSearch(clean))?clean:"";
+}
+function watchTopicTerms(topic){
+ const e=watchResolveEntry(topic.entryId);
+ const current=[topic.label,e?.entity,...(e?.aliases||[])].filter(Boolean);
+ return [...new Set(current.map(normalizeLedgerSearch).filter(Boolean))];
+}
+function rebuildWatchlistIndex(){
+ watchEpoch++;
+ watchMatchCache=new WeakMap();
+ watchCompiled=watchTopics.map(t=>({terms:watchTopicTerms(t).map(ledgerWords).filter(a=>a.length)}));
+}
+function loadWatchlist(){
+ watchTopics=[];watchOnly=false;
+ try{
+  const raw=localStorage.getItem(WATCHLIST_KEY),parsed=raw?JSON.parse(raw):[];
+  if(Array.isArray(parsed)){
+   const labels=new Set();
+   for(const item of parsed){
+    if(!item||typeof item!=="object")continue;
+    const label=cleanWatchTopic(item.label),key=normalizeLedgerSearch(label);
+    if(!label||labels.has(key))continue;
+    const entryId=typeof item.entryId==="string"&&/^[a-z0-9-]+$/.test(item.entryId)?item.entryId:"";
+    labels.add(key);watchTopics.push({label,entryId});
+    if(watchTopics.length>=WATCHLIST_LIMIT)break;
+   }
+  }
+  watchStorageOK=true;
+ }catch(e){watchTopics=[];watchStorageOK=false;}
+ rebuildWatchlistIndex();
+}
+function storeWatchlist(){
+ try{localStorage.setItem(WATCHLIST_KEY,JSON.stringify(watchTopics));watchStorageOK=true;}
+ catch(e){watchStorageOK=false;}
+}
+function watchWordMatches(index,t){
+ if(index.allWords.includes(t))return true;
+ const expanded=LEDGER_ABBREVIATIONS[t];
+ if(expanded&&(" "+index.all+" ").includes(" "+expanded+" "))return true;
+ // Singular/plural weapon and item names; do not fuzzy-match short names such as Arc.
+ if(t.length>3&&/^[a-z]+$/.test(t)){
+  if(index.allWords.includes(t+"s")||index.allWords.includes(t+"es"))return true;
+  if(t.endsWith("s")&&index.allWords.includes(t.slice(0,-1)))return true;
+  if(t.endsWith("es")&&index.allWords.includes(t.slice(0,-2)))return true;
+ }
+ return false;
+}
+function watchMatchesEntry(e){
+ if(!watchCompiled.length)return false;
+ if(watchMatchCache.has(e))return watchMatchCache.get(e);
+ const index=searchLedgerRecord(e);
+ const matched=watchCompiled.some(t=>t.terms.some(words=>words.every(w=>watchWordMatches(index,w))));
+ watchMatchCache.set(e,matched);
+ return matched;
+}
+function watchedEntryIndex(e){
+ const names=[e.entity,...(e.aliases||[])].map(normalizeLedgerSearch);
+ return watchTopics.findIndex(t=>watchResolveEntry(t.entryId)?.id===e.id||names.includes(normalizeLedgerSearch(t.label)));
+}
+function refreshHomeWatchlistLink(){
+ const link=document.getElementById("home-watchlist-link");
+ if(link)link.textContent=watchTopics.length?"My build watchlist ("+watchTopics.length+") →":"My build watchlist →";
+}
+function refreshWatchButtons(){
+ document.querySelectorAll("[data-watch-entry]").forEach(b=>{
+  const e=watchResolveEntry(b.dataset.watchEntry);
+  const saved=!!e&&watchedEntryIndex(e)>=0;
+  b.setAttribute("aria-pressed",String(saved));b.textContent=saved?"Watching — remove":"Watch this";
+ });
+}
+function drawWatchTopics(){
+ const el=document.getElementById("watchlist-topics");
+ if(el)el.innerHTML=watchTopics.length?watchTopics.map((t,i)=>'<button type="button" class="btn" aria-label="Remove '+esc(t.label)+' from watchlist" onclick="removeWatchTopic('+i+')">'+esc(t.label)+' <span aria-hidden="true">×</span></button>').join(""):'<span class="release-notes">Nothing saved yet. Add a name here, or select Watch this inside any patch entry.</span>';
+ const store=document.getElementById("watchlist-storage");
+ if(store)store.textContent=watchStorageOK?"Saved on this browser only. No account or tracking.":"Browser storage unavailable. Your watchlist works for this visit, but may not survive a refresh.";
+ refreshHomeWatchlistLink();refreshWatchButtons();
+}
+function renderWatchlistPanel(versions){
+ const summary=document.getElementById("watchlist-summary"),count=document.getElementById("watchlist-count"),toggle=document.getElementById("watchlist-filter"),clear=document.getElementById("watchlist-clear");
+ if(!summary||!count||!toggle||!clear)return;
+ if(!watchTopics.length)watchOnly=false;
+ const matches=watchTopics.length?DATA.entries.filter(e=>versions.includes(e.ver)&&watchMatchesEntry(e)):[];
+ const checked=matches.filter(isChecked).length,scope=versions.length===1?versions[0]:"selected 1.x patches";
+ summary.textContent=watchTopics.length?"· "+watchTopics.length+" saved · "+matches.length+" matches":"· Save your build topics";
+ count.textContent=watchTopics.length?matches.length+" indexed matches in "+scope+" ("+checked+" source-checked, "+(matches.length-checked)+" draft). Other filters may narrow the results.":"Save a topic to see matches in the selected patch.";
+ toggle.disabled=!watchTopics.length;toggle.setAttribute("aria-pressed",String(watchOnly));toggle.textContent=watchOnly?"Show all patch changes":"Show my matches";
+ clear.disabled=!watchTopics.length;
+}
+function setWatchStatus(msg){const el=document.getElementById("watchlist-status");if(el)el.textContent=msg;}
+function watchStatusScope(){
+ const selected=document.getElementById("ver-p100")?.value||latestFullReleaseVersion();
+ return getFullReleasePatches().filter(p=>selected==="ALL"||p.ver===selected).map(p=>p.ver);
+}
+function watchlistChanged(msg){
+ rebuildWatchlistIndex();storeWatchlist();drawWatchTopics();setWatchStatus(msg);
+ if(!watchTopics.length)watchOnly=false;
+ if(currentPage==="p100"&&watchOnly)renderPatchPage("p100",{offset:0});else renderWatchlistPanel(watchStatusScope());
+}
+function addWatchTopic(label,entryId=""){
+ const clean=cleanWatchTopic(label);
+ if(!clean){setWatchStatus("Enter a skill, item, weapon family or Ascendancy name.");return false;}
+ const key=normalizeLedgerSearch(clean);
+ const entry=watchResolveEntry(entryId);
+ if(watchTopics.some(t=>normalizeLedgerSearch(t.label)===key||(entry&&watchResolveEntry(t.entryId)?.id===entry.id))){
+  setWatchStatus("Already on your watchlist.");return false;
+ }
+ if(watchTopics.length>=WATCHLIST_LIMIT){setWatchStatus("You've saved 20 topics. Remove one before adding another.");return false;}
+ watchTopics.push({label:clean,entryId:entry?.id||""});
+ watchlistChanged("Added "+clean+".");return true;
+}
+function removeWatchTopic(i){
+ if(!Number.isInteger(i)||i<0||i>=watchTopics.length)return;
+ const removed=watchTopics.splice(i,1)[0];
+ watchlistChanged("Removed "+removed.label+".");
+ // If the last topic was removed while filtering, restore the unfiltered results.
+ if(currentPage==="p100"&&!watchTopics.length)renderPatchPage("p100",{offset:0});
+}
+function clearWatchlist(){
+ if(!watchTopics.length)return;
+ watchTopics=[];watchOnly=false;
+ watchlistChanged("Watchlist cleared.");
+ if(currentPage==="p100")renderPatchPage("p100",{offset:0});
+}
+function toggleWatchFilter(){
+ if(!watchTopics.length)return;
+ watchOnly=!watchOnly;renderPatchPage("p100",{offset:0});
+}
+function toggleWatchEntry(id,ev){
+ ev?.stopPropagation();
+ const e=watchResolveEntry(id);if(!e)return;
+ const i=watchedEntryIndex(e);
+ if(i>=0){removeWatchTopic(i);showToast("Removed from watchlist.");}
+ else if(addWatchTopic(e.entity,e.id)){showToast("Saved to your build watchlist.");}
+ else {showToast(watchTopics.length>=WATCHLIST_LIMIT?"Watchlist is full (20 topics).":"Already on your watchlist.");}
+}
+function jumpToWatchlist(){
+ resetPageFilters("p100");watchOnly=watchTopics.length>0;
+ goPage("p100",false);
+ const panel=document.getElementById("build-watchlist");
+ if(panel){panel.open=true;setTimeout(()=>panel.scrollIntoView({behavior:"smooth",block:"start"}),80);}
+ history.replaceState(null,"","#watchlist");
+}
+function initWatchlist(){
+ loadWatchlist();drawWatchTopics();renderWatchlistPanel(watchStatusScope());
+ document.getElementById("watchlist-form")?.addEventListener("submit",ev=>{
+  ev.preventDefault();
+  const input=document.getElementById("watchlist-input");
+  if(input&&addWatchTopic(input.value)){input.value="";input.focus();}
+ });
+ document.getElementById("watchlist-filter")?.addEventListener("click",toggleWatchFilter);
+ document.getElementById("watchlist-clear")?.addEventListener("click",clearWatchlist);
+}
+
 function renderPatchPage(viewKey,opts={}) {
   const container = document.getElementById('container-' + viewKey);
   const q = normalizeLedgerSearch(document.getElementById('search-' + viewKey)?.value || '');
@@ -1904,13 +2108,15 @@ function renderPatchPage(viewKey,opts={}) {
   else allowedPatches = DATA.patches.map(p => p.ver);
 
   const sortedPatches=DATA.patches.filter(p=>allowedPatches.includes(p.ver)).sort(comparePatchVersions);
-  if(viewKey==='p100')renderRevisionPanel(sortedPatches);
+  if(viewKey==='p100'){renderRevisionPanel(sortedPatches);renderWatchlistPanel(allowedPatches);}
   gearSummary(viewKey,catSel,allowedPatches);
   const gearFamily=viewKey==='p100'&&catSel==='Weapons'?(document.getElementById('weapon-family-p100')?.value||'ALL'):'ALL';
   const sourceFilter=document.getElementById('source-'+viewKey)?.value||'ALL';
-  const filterKey=JSON.stringify([q,catSel,verSel,vFilter,gearFamily,sourceFilter]);
+  const activeWatch=viewKey==='p100'&&watchOnly&&watchTopics.length>0;
+  const filterKey=JSON.stringify([q,catSel,verSel,vFilter,gearFamily,sourceFilter,activeWatch,activeWatch?watchEpoch:0]);
   const eligible=DATA.entries.filter(e=>{
     if(!allowedPatches.includes(e.ver))return false;
+    if(activeWatch&&!watchMatchesEntry(e))return false;
     if(sourceFilter==='CHECKED'&&!isChecked(e))return false;
     if(sourceFilter==='DRAFT'&&isChecked(e))return false;
     if(!matchesLedgerCategory(e,catSel))return false;
@@ -1958,6 +2164,7 @@ function renderPatchPage(viewKey,opts={}) {
             ${r.plain ? `<div class="plain-take"><strong>${r.cat==='Weapons'||r.cat==='Unique Items'?'What it means:':'Exact change:'}</strong> ${linkedNames(r.cat==='Weapons'||r.cat==='Unique Items'?r.plain:r.delta,r.entity)}</div>` : ''}${linkedNames(r.detail,r.entity)}${renderNoteRevisionDetail(r)}${renderEntityReferences(r.references)}
              <div class="source-line"><strong>Source status:</strong> ${esc(r.source_status)}${r.source_section?` · ${esc(r.source_section)}`:""}${r.source_passage?` · Find: ${esc(r.source_passage)}`:""} · <a href="${esc(r.source_url)}" target="_blank" rel="noopener">Full patch notes (not a direct item link) ↗</a></div>
             <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:12px; font-size:11.2px;">
+              <button type="button" class="btn watchlist-save" data-watch-entry="${esc(r.id)}" aria-pressed="${watchedEntryIndex(r)>=0?'true':'false'}" onclick="toggleWatchEntry('${esc(r.id)}',event)">${watchedEntryIndex(r)>=0?'Watching — remove':'Watch this'}</button>
               <a href="javascript:void(0)" onclick="goPage('classes')" style="color:var(--gold); text-decoration:none; font-weight:700;">Classes Page →</a>
               <a href="javascript:void(0)" onclick="goPage('analytics')" style="color:var(--text-secondary); text-decoration:none;">Momentum Lab →</a>
               <span style="color:var(--text-muted); font-family:var(--mono); margin-left:auto;">EMP1241 · Patch ${esc(r.ver)} · #${esc(r.id)}</span>
@@ -2001,7 +2208,7 @@ function renderPatchPage(viewKey,opts={}) {
   const pager=pages>1?`<nav class="result-pager" aria-label="Result pages"><button class="btn" type="button" ${page===1?'disabled':''} onclick="changeResultPage('${viewKey}',${offset-ROW_LIMIT})">← Previous</button><span>Page ${page} of ${pages} · ${shown} matches</span><button class="btn" type="button" ${page>=pages?'disabled':''} onclick="changeResultPage('${viewKey}',${offset+ROW_LIMIT})">Next →</button></nav>`:'';
   container.innerHTML = blocksHtml ? pager+blocksHtml+pager : `<div style="padding:32px; text-align:center; color:var(--text-muted); background:var(--bg-panel); border-radius:10px; border:1px solid var(--border-dim);">No patch entries match your current filter. <button class="btn btn-gold" style="margin-left:10px;" onclick="resetPageFilters('${viewKey}')">Reset</button></div>`;
   const countEl = document.getElementById('count-' + viewKey);
-  if (countEl) countEl.textContent = shown?`Showing ${offset+1}–${Math.min(offset+ROW_LIMIT,shown)} of ${shown} matches${typoFallback?' · Close names (possible typo)':''}`:'0 matches';
+  if (countEl) countEl.textContent = shown?`Showing ${offset+1}–${Math.min(offset+ROW_LIMIT,shown)} of ${shown} matches${activeWatch?' · My watchlist':''}${typoFallback?' · Close names (possible typo)':''}`:activeWatch?'0 matches · My watchlist':'0 matches';
 }
 
 function changeResultPage(key,offset){renderPatchPage(key,{offset});document.getElementById('container-'+key).scrollIntoView({behavior:'smooth',block:'start'});}
@@ -2218,6 +2425,7 @@ function initLaunchPlan(){
 // Boot Everything (All Rollable Boxes Start Rolled Up!)
 cleanIncomingLocation();
 initCasualGuide();
+initWatchlist();
 refreshDerivedData();
 initEventClocks();
 initLaunchPlan();
@@ -2237,6 +2445,8 @@ function handleHashRoute() {
     const ver=h.slice(6);if(DATA.patches.some(p=>p.ver===ver))jumpToPatchVersion(ver);else goPage('p100',false);
   } else if (h.startsWith('updates=')) {
     const ver=h.slice(8);if(getFullReleasePatches().some(p=>p.ver===ver))jumpToNoteRevisions(ver);else goPage('p100',false);
+  } else if (h==='watchlist') {
+    jumpToWatchlist();
   } else if (h.startsWith('cls-')) {
     if(DATA.classes.some(c=>c.id===h))jumpToClass(h);else goPage('classes',false);
   } else if (DATA.entries.some(e => e.id === h)||DATA.entry_aliases?.[h]||DATA.withdrawn_entries?.[h]) {
