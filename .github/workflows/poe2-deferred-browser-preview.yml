@@ -1,0 +1,31 @@
+name: Deferred PoE2 preview (isolated)
+on:
+  push:
+    branches: [poe2/dex-deferred-browser-proof-20261208]
+permissions:
+  contents: read
+jobs:
+  verify-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 2b5da41ccdee2c9e25d31fab4d5c40da99eda0e9
+          path: original-source
+      - name: Build isolated previews and test exact published guide input
+        run: |
+          mkdir -p /tmp/poe2-preview-proof
+          cp -a original-source/docs/poe2 /tmp/poe2-preview-proof/baseline
+          PYTHONPATH=original-source/tools python3 -B -c "from pathlib import Path; from poe2_gems import emit_public_profiles; emit_public_profiles(Path('/tmp/poe2-preview-proof/baseline'))"
+          node tools/check_poe2_deferred_preview.cjs /tmp/poe2-preview-proof/baseline/index.html
+          node tools/prototype_poe2_deferred.cjs /tmp/poe2-preview-proof/baseline /tmp/poe2-preview-proof/preview
+      - name: Install pinned Chromium test tooling
+        run: |
+          npm install --no-audit --no-fund --prefix /tmp/poe2-browser-proof playwright@1.58.2
+          /tmp/poe2-browser-proof/node_modules/.bin/playwright install chromium
+      - name: Verify deferred home, exact routes and failure recovery
+        env:
+          PLAYWRIGHT_MODULE: /tmp/poe2-browser-proof/node_modules/playwright
+        run: node tools/check_poe2_deferred_browser.cjs /tmp/poe2-preview-proof
