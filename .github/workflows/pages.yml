@@ -32,6 +32,19 @@ jobs:
           python -B tools/poe2_gems.py --check
           node tools/check_poe2.cjs
       - run: python tools/build_site.py --output _site
+      - name: Preserve legacy King of Casuals shared links
+        run: |
+          cat > _site/docs/poe2/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>King of Casuals has moved</title>
+          <link rel="canonical" href="https://kingofcasuals.github.io/">
+          <script>location.replace("https://kingofcasuals.github.io/" + location.search + location.hash);</script>
+          <main><h1>King of Casuals has moved</h1><p><a href="https://kingofcasuals.github.io/">Open the EMP1241 guide on its new site</a>.</p></main>
+          </html>
+          HTML
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         if: github.event_name != 'pull_request'
         with:
