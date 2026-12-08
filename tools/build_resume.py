@@ -107,6 +107,8 @@ def read_source():
     if email_link.text() != PUBLIC_EMAIL or email_link.attrs.get('href') != 'mailto:' + PUBLIC_EMAIL:
         raise ValueError('Resume requires the approved public TAMU email link.')
     resume = one(document, lambda n: n.attrs.get('id') == 'resume')
+    print_header = one(resume, lambda n: classed(n, 'resume-print-heading'))
+    subtitle = one(print_header, lambda n: n.tag == 'p' and not classed(n, 'resume-print-name')).text()
     experience = one(resume, lambda n: n.attrs.get('id') == 'research-professional-experience')
     jobs = [article_data(n) for n in experience.direct('article')]
     if len(jobs) != 6 or any(len(job['bullets']) != (2 if job['title'].startswith('U.S. Marine Corps') else 3) for job in jobs):
@@ -130,6 +132,8 @@ def read_source():
     return {
         'digest': sha256(raw).hexdigest(),
         'email': email_link.text(),
+        'subtitle': subtitle,
+        'researcher_title': one(document, lambda n: classed(n, 'brand-meta')).text(),
         'summary': one(document, lambda n: n.tag == 'p' and classed(n, 'resume-summary')).text(),
         'jobs': jobs,
         'projects': projects,
@@ -177,7 +181,7 @@ def build(output, data):
         return KeepTogether(flow) if keep else flow
 
     contact = '<link href="mailto:' + escape(data['email'], quote=True) + '" color="#500000">' + escape(data['email']) + '</link> | <link href="https://emp1241.github.io" color="#500000">emp1241.github.io</link>'
-    story = [p('BRANDON SANTOR', 'name'), p('GEOSPATIAL RESEARCH | SCIENTIFIC SOFTWARE | U.S. MARINE CORPS VETERAN', 'subtitle'), Paragraph(contact, styles['meta']), p(data['summary']), p('RESEARCH & PROFESSIONAL EXPERIENCE', 'section')]
+    story = [p('BRANDON SANTOR', 'name'), p(data['subtitle'].upper(), 'subtitle'), Paragraph(contact, styles['meta']), p(data['summary']), p('RESEARCH & PROFESSIONAL EXPERIENCE', 'section')]
     story += [record(item) for item in data['jobs']]
     story += [PageBreak(), p('SELECTED SOFTWARE & RESEARCH', 'section')]
     projects = data['projects']
@@ -225,7 +229,7 @@ def build(output, data):
         canvas.line(42, 33, 570, 33)
         canvas.setFont('Helvetica', 7)
         canvas.setFillColor(muted)
-        canvas.drawString(42, 22, 'Brandon Santor | Geospatial research and scientific software')
+        canvas.drawString(42, 22, 'Brandon Santor | ' + plain(data['researcher_title']))
         canvas.drawRightString(570, 22, str(doc.page))
         canvas.restoreState()
 

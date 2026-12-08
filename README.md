@@ -1,4 +1,4 @@
-# Brandon Santor · Geospatial Research & Software
+# Brandon Santor · Geo & Astrospatial Researcher
 
 Current RA/NWSW publication check, November 15, 2026: RA factory 2.6.1 development preview, runtime 2.4.0, library 1.9. The current NWSW assessment is dated November 12, finalized November 13, and has 169 PDF pages with two-page and 134-page companions. Current RA inventory is 41 routes, 148 source records, 39 specialist guides and 21 source appraisals. Dated release notes below preserve earlier states; their historical counts are not current inventory. The white paper, resume and public summaries were checked together; see docs/ra-nwsw-publication-audit.json.
 
