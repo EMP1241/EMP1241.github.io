@@ -1618,30 +1618,51 @@ function loadNumericBundle(ver){
  }
  return numericBundleCache.get(ver);
 }
+function staleNumeric(message){return Object.assign(Error(message),{stale:true});}
+function checkedNumericRecord(ver,id,record,spec){
+ const entry=DATA.entries.find(e=>e.id===id&&e.ver===ver);
+ if(!entry||!record||record.entity!==entry.entity||record.category!==entry.cat||record.coverage!==spec.records[id])throw staleNumeric('Record not matched');
+ return record;
+}
 function loadNumericProfile(ver,id){
  const spec=NUMERIC_DETAILS[ver];
- if(!spec||!Object.prototype.hasOwnProperty.call(spec.records,id))return Promise.reject(Error('No numerical profile'));
- if(!NUMERIC_PROFILE_ASSETS)return loadNumericBundle(ver).then(bundle=>bundle.records[id]);
- const key=ver+'/'+id;
- if(!numericBundleCache.has(key)){
-  const path='./data/gem-profile-assets/'+encodeURIComponent(ver)+'/'+encodeURIComponent(id)+'.json?rev='+encodeURIComponent(spec.revision);
-  const request=fetch(path,{credentials:'same-origin'}).then(response=>{if(!response.ok)throw Error('HTTP '+response.status);return response.json();}).then(asset=>{
-   if(asset.schema_version!==1||asset.version!==ver||asset.revision!==spec.revision||asset.id!==id||!asset.record)throw Error('Mismatched profile asset');
-   return asset.record;
-  }).catch(err=>{numericBundleCache.delete(key);throw err;});
-  numericBundleCache.set(key,request);
+ if(!spec||!Object.hasOwn(spec.records,id))return Promise.reject(staleNumeric('No numerical profile'));
+ if(!NUMERIC_PROFILE_ASSETS)return loadNumericBundle(ver).then(bundle=>checkedNumericRecord(ver,id,bundle.records[id],spec));
+ const digest=spec.assets?.[id];
+ if(!/^[a-f0-9]{64}$/.test(digest||'')||!Number.isSafeInteger(spec.revision)||spec.revision<1)return Promise.reject(staleNumeric('Invalid profile address'));
+ const path='./data/gem-profile-assets/'+encodeURIComponent(ver)+'/r'+spec.revision+'/'+encodeURIComponent(id)+'.'+digest+'.json';
+ if(!numericBundleCache.has(path)){
+  const request=(async()=>{
+   const response=await fetch(path,{credentials:'same-origin'});
+   if(response.status===404||response.status===410)throw staleNumeric('Profile unavailable');
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const bytes=await response.arrayBuffer();
+   const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+   if(actual!==digest)throw staleNumeric('Profile digest mismatch');
+   let asset;
+   try{asset=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));}
+   catch(e){throw staleNumeric('Invalid profile asset');}
+   if(asset?.schema_version!==1||asset.version!==ver||asset.revision!==spec.revision||asset.id!==id)throw staleNumeric('Mismatched profile asset');
+   return checkedNumericRecord(ver,id,asset.record,spec);
+  })().catch(err=>{if(!err.stale)numericBundleCache.delete(path);throw err;});
+  numericBundleCache.set(path,request);
  }
- return numericBundleCache.get(key);
+ return numericBundleCache.get(path);
+}
+function refreshGuideForGem(id){
+ const url=new URL(window.location.href);
+ url.searchParams.set('_guide_refresh',String(Date.now()));
+ url.hash=encodeURIComponent(id);
+ window.location.replace(url.href);
 }
 async function loadGemDetails(drawer){
- if(drawer.dataset.loadState==='loading'||drawer.dataset.loadState==='loaded')return;
+ if(!drawer.open||['loading','loaded','stale'].includes(drawer.dataset.loadState))return;
  const pane=drawer.querySelector('.gem-number-content');
  drawer.dataset.loadState='loading';pane.textContent='Loading numerical details…';
  try{
   const {gemVersion,gemId}=drawer.dataset;
   const record=await loadNumericProfile(gemVersion,gemId);
   const entry=DATA.entries.find(e=>e.id===gemId&&e.ver===gemVersion);
-  if(!entry||!record||record.entity!==entry.entity||record.coverage!==numericCoverage(entry))throw Error('Record not matched');
   const exact=entry.references?.find(r=>r.kind==='verified'&&r.name===entry.entity&&/^https:\/\/poe2db\.tw\/us\/[^/?#]+\/?$/.test(r.url));
   const catalog=exact?'<p>'+entityAnchor(exact,entry.entity+' on PoE2DB',true)+' <small>Database values may differ by patch.</small></p>':'';
   pane.innerHTML=catalog+'<p>'+esc(record.coverage_note)+'</p>'+gemFilterControls(record)+'<div class="gem-number-results">'+gemStatTable(record)+'</div>'+(record.properties.length?'<ul>'+record.properties.map(p=>'<li>'+esc(p.text)+' <small>('+esc(p.source)+')</small></li>').join('')+'</ul>':'')+'<p class="source-line">*Previous means the prior value identified by the source; an absent value is unknown, not zero. Only explicitly published levels are shown. No interpolated values or DPS estimates.</p>'+numericSourceLinks(record);
@@ -1650,7 +1671,11 @@ async function loadGemDetails(drawer){
    sel.addEventListener('change',()=>{pane.querySelector('.gem-number-results').innerHTML=gemStatTable(record,get('level'),get('quality'),get('condition'));});
   }
   drawer.dataset.loadState='loaded';
- }catch(err){drawer.dataset.loadState='error';pane.innerHTML='<p>Couldn’t load these numbers. The patch summary above is still available.</p><button class="btn" type="button">Try again</button>';pane.querySelector('button').addEventListener('click',()=>loadGemDetails(drawer));}
+ }catch(err){
+  drawer.dataset.loadState=err.stale?'stale':'error';
+  pane.innerHTML=err.stale?'<p>These numbers no longer match this guide. Refresh to return to this entry.</p><button class="btn" type="button">Refresh guide</button>':'<p>Couldn’t load these numbers. The patch summary above is still available.</p><button class="btn" type="button">Try again</button>';
+  pane.querySelector('button').addEventListener('click',()=>err.stale?refreshGuideForGem(drawer.dataset.gemId):loadGemDetails(drawer));
+ }
 }
 
 function renderEntryTitle(r){return esc(r.entity)+(r.related_cats?.length?`<div class="source-tag">${esc(r.related_cats.join(" / "))} also indexed here</div>`:"");}

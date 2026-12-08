@@ -11,6 +11,7 @@ reconciled separately, never manufactured as balance changes.
 import argparse
 import copy
 import datetime as dt
+import hashlib
 import json
 import math
 import re
@@ -295,7 +296,7 @@ def emit_public_profiles(root):
     index = root / "index.html"
     html = index.read_text(encoding="utf-8")
     require(html.count(PROFILE_FLAG) == 1, "Missing or repeated profile asset marker")
-    _, entries, manifest, _ = ledger_and_manifest(html)
+    _, entries, manifest, manifest_match = ledger_and_manifest(html)
     dest = root / PROFILE_ASSET_DIRECTORY
     require(not dest.exists(), "Profile assets must be generated, not source files")
     count = 0
@@ -307,16 +308,21 @@ def emit_public_profiles(root):
         require(bundle["revision"] == spec["revision"]
                 and spec["records"] == {k: r["coverage"] for k, r in bundle["records"].items()},
                 "Cannot publish a mismatched profile manifest")
-        folder = dest / ver
+        folder = dest / ver / f"r{bundle['revision']}"
         folder.mkdir(parents=True)
+        spec['assets'] = {}
         for entry_id, record in bundle["records"].items():
             require(SAFE_PROFILE_ID.fullmatch(entry_id), "Not a safe profile filename")
             data = {"schema_version": 1, "version": ver, "revision": bundle["revision"],
                     "id": entry_id, "record": record}
-            (folder / f"{entry_id}.json").write_text(
-                json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n",
-                encoding="utf-8")
+            payload = (json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+            digest = hashlib.sha256(payload).hexdigest()
+            (folder / f"{entry_id}.{digest}.json").write_bytes(payload)
+            spec["assets"][entry_id] = digest
             count += 1
+    html = (html[:manifest_match.start(1)]
+            + json.dumps(manifest, ensure_ascii=False, separators=(",", ":"))
+            + html[manifest_match.end(1):])
     index.write_text(html.replace(PROFILE_FLAG, PROFILE_FLAG.replace("false", "true"), 1),
                      encoding="utf-8")
     print(f"PASS: {count} independently fetchable game profiles generated")
@@ -442,8 +448,14 @@ def stress_test():
             (stage / "data").mkdir()
             (stage / "data" / target.name).write_bytes(target.read_bytes())
             emit_public_profiles(stage)
-            generated = list((stage / PROFILE_ASSET_DIRECTORY / ver).glob("*.json"))
-            one = parse((stage / PROFILE_ASSET_DIRECTORY / ver / f"{sample}.json").read_text(encoding="utf-8"))
+            published_html = (stage / "index.html").read_text(encoding="utf-8")
+            published = ledger_and_manifest(published_html)[2][ver]
+            profile_dir = stage / PROFILE_ASSET_DIRECTORY / ver / f"r{first['revision']}"
+            generated = list(profile_dir.glob("*.json"))
+            verify(len(published["assets"]) == len(records) and all(
+                hashlib.sha256(f.read_bytes()).hexdigest() == f.stem.rsplit(".", 1)[-1]
+                for f in generated), "Published addresses must match content hashes")
+            one = parse((profile_dir / f"{sample}.{published['assets'][sample]}.json").read_text(encoding="utf-8"))
             verify(len(generated) == len(records) and one["record"] == first["records"][sample]
                    and one["revision"] == first["revision"] and one["id"] == sample,
                    "Published profile assets do not match the canonical bundle")
