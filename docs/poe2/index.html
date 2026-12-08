@@ -1701,11 +1701,18 @@ function setMobilePagesOpen(open){
  const toggle=document.getElementById('mobile-pages-toggle');
  sidebar.classList.toggle('open',open);
  toggle.setAttribute('aria-expanded',String(open));
- if(open&&toggle.getClientRects().length)requestAnimationFrame(()=>{
-  if(!sidebar.classList.contains('open')||(document.activeElement!==toggle&&document.activeElement!==document.body))return;
-  const pageButton=sidebar.querySelector('.nav-link.active')||sidebar.querySelector('.nav-link');
-  pageButton?.focus();
- });
+ if(open&&toggle.getClientRects().length){
+  const focusPage=()=>{
+   if(!sidebar.classList.contains('open')||(document.activeElement!==toggle&&document.activeElement!==document.body))return;
+   const pageButton=sidebar.querySelector('.nav-link.active')||sidebar.querySelector('.nav-link');
+   pageButton?.focus();
+  };
+  sidebar.addEventListener('transitionend',focusPage,{once:true});
+  setTimeout(()=>{
+   sidebar.removeEventListener('transitionend',focusPage);
+   focusPage();
+  },240);
+ }
 }
 function initMobilePages(){
  const bar=document.querySelector('.mobile-bar');
