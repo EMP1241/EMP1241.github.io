@@ -455,7 +455,7 @@
     {
       "id": "E12",
       "title": "Participant context replay and Hub observational context measurements",
-      "text": "Santor B. Retained participant context optimization report and Hub message-context comparison, held in the October 22 2026 integration assessment and inspected October 31. The participant report records controlled local CLI replays against the same CP076 sources; the Hub report records a retrospective observational workflow comparison. Units, counted output scope, differing workloads and unavailable measures remain explicit. These are separate from the generic repeated-context fixture. The editorial manifest pins the supplied report, retained comparison and their provenance."
+      "text": "Santor B. Participant context optimization report and Hub message comparison, retained October 22 2026 and inspected October 31. Brandon Santor clarified authorship and testing on December 21 2026. The CP076 measurements use controlled local CLI replays. The Hub comparison uses retrospective observations of different workloads. Both records identify output units, scope and unavailable measures. The generic repeated-context fixture is separate. The editorial manifest records source hashes and provenance."
     },
     {
       "id": "E13",
