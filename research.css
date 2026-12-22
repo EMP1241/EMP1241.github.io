@@ -332,3 +332,23 @@ body[data-project="trae"] .project-content::before { background-repeat: no-repea
 
 /* Keep project recognition visible beside the introduction. */
 .project-hero .project-award { margin-top: 1.25rem; }
+
+/* Research catalog */
+.catalog { min-width: 0; }
+.catalog article + article { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.catalog h3 { margin: .6rem 0 .8rem; font: 600 clamp(1.35rem, 2.1vw, 1.8rem)/1.2 var(--display); text-wrap: pretty; }
+.catalog .actions { margin-top: 1rem; }
+.catalog article { scroll-margin-top: 2rem; }
+@media (min-width: 801px) and (max-width: 960px) {
+  .site-nav { flex-wrap: wrap; gap: .5rem; }
+  .site-nav .nav-tools { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 480px) {
+  .site-nav .navlinks { flex-basis: 100%; gap: 0; }
+  .site-nav .nav-tools { justify-content: flex-end; }
+}
+@media (min-width: 370px) and (max-width: 480px) {
+  .site-header .site-nav { display: grid; grid-template-columns: 1fr auto auto; }
+  .site-nav .nav-tools { display: contents; }
+  .site-nav .navlinks { grid-column: 1 / -1; grid-row: 2; }
+}

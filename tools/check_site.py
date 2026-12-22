@@ -51,7 +51,7 @@ class Page(HTMLParser):
             self.open_heading = None
 
 pages = {p.name: Page(p) for p in ROOT.glob('*.html')}
-expected = {'index.html', 'about.html', 'projects.html', 'resume.html', 'project-nwsw.html',
+expected = {'index.html', 'about.html', 'projects.html', 'publications.html', 'resume.html', 'project-nwsw.html',
             'project-trae.html', 'project-tvae.html', 'project-phalainx.html', 'project-research-architect.html', 'project-gnss.html',
             'project-mars.html', 'project-mars-hydrology.html', 'project-cole.html', 'project-nwsw-workbench.html',
             'project-high-command.html', 'project-studio-architect.html', 'project-suits.html', '404.html'}
@@ -116,8 +116,8 @@ for name, page in pages.items():
             linked = pages.get(target.name)
             if linked is None or unquote(url.fragment) not in linked.ids:
                 errors.append(f'{name}: broken fragment {ref}')
-    # Main navigation must consistently link to the four sections.
-    required = ('index.html', 'about.html', 'projects.html', 'resume.html')
+    # Main navigation must consistently link to the five sections.
+    required = ('index.html', 'about.html', 'projects.html', 'publications.html', 'resume.html')
     for href in required:
         if not any(a.get('href', '').lstrip('/') == href for a in page.links):
             errors.append(f'{name}: navigation missing {href}')
