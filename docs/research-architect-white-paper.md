@@ -4,7 +4,7 @@ Technical white paper with an operational case study from the NWSW project
 
 Brandon Santor
 Creator and Principal Designer of Research Architect
-November 15 2026
+November 15 2026 · Revised December 22 2026
 
 ## Executive summary
 
@@ -157,7 +157,7 @@ The Hub maintained exchanges, source routes, instructions and checkpoints while 
 
 Generic RA, the deployed NWSW coordination system and the independent NWSW Spatial Evidence Workbench are separate systems. The Workbench's web interface, database, spatial features and application tests are not capabilities or validation results of the RA distribution. The cases below describe operational review, correction and coordination in the customized Hub workflow. They do not publish contributor research payloads or establish that every generated kit automatically performs the same checks. [E13]
 
-According to Brandon's project account, the research involved eight people over eight weeks. The current report credits Brandon Santor as preparer and Ethan DeMelo for data validation and reproducibility. Its executive summary credits Khushal Gummadi, Carter Grout, Brodde Stanford, Emie McCoy, Will Gray and Roberto Ortiz for data collection. These credits distinguish the lead's integration and analysis, validation and reproducibility, and collection work. RA supplied the project framework and supporting tools; the people and their configured agents carried out the research. [E21]
+Brandon Santor reports that the eight-person team spent eight weeks on the core investigation and synthesis. Preparation and later delivery work fall outside that estimate. Santor led the research and wrote the assessment. Ethan DeMelo handled data validation and reproducibility. The executive summary credits Khushal Gummadi, Carter Grout, Brodde Stanford, Emie McCoy, Will Gray and Roberto Ortiz for data collection. RA coordinated assignments and evidence across that work. [E21]
 
 ## 4 Operational results
 
@@ -235,7 +235,7 @@ The archived report evaluates each component on its own terms. County-level allo
 
 The operational contribution is the connection between assigned work, preserved submissions, source-linked corrections, explicit human decisions, reusable findings and a finished research product. RA gave the team a framework and local tools for maintaining those relationships across files, people and sessions. Brandon coordinated the design and integration; the named contributors supplied validation, reproducibility and collection work; their agents assisted within the configured roles. The finished deliverables and selected receipts establish that this process supported a substantial completed inquiry in one deployment. [E16] [E17] [E18] [E21]
 
-The briefing's methods draw on agency records and published research, with documented assumptions, checked calculations and retained inputs/code for reproduction. That grounding and the project's documented reviews have their own scope; independent peer review of the completed report would add a further form of assessment. The case supports operational feasibility and traceability. Time saved, comparative productivity and general scientific-quality effects are questions for a comparative study. The current expanded assessment, summary and source companion are completed deliverables; earlier component results retain their original edition and review scope. [E16] [E17] [E21]
+The assessment documents its assumptions and retains inputs and code for review. These records show how the team completed the work. They cannot show which analyses the same team would have completed in the available time using a different workflow. A comparison would need to account for expertise, effort, computing resources and differences in task allocation. Neither report length nor the number of simulations measures discovery or time saved. [E16] [E17] [E21]
 
 ## 5 Engineering improvements and release verification
 
@@ -326,7 +326,7 @@ CONSENSAGENT examines agents reinforcing one another's responses in benchmark re
 
 ## 7 Discussion and next phase
 
-RA has supported continuing work across people, sessions and files through completion of a substantial research deliverable. Role kits supplied assignments and governing context, checkpoints retained decisions and unresolved work, and verified exchanges made distribution traceable. The isolated restore established a recovery path. The completed NWSW assessment and its companions extend that engineering evidence to a completed research product with retained sources, methods, calculations and explicit human responsibility. [E16] [E17] [E21]
+The NWSW case links assigned work to sources, corrections and final judgments. [E16] [E17] [E21] A prospective study could compare conventional GIS, AI used for individual tasks and AI coordinated across stages. Give independent teams identical inputs and time budgets. Vary when GIS specialists intervene. Have blinded reviewers assess question coverage, defensible alternatives and independently supported discoveries. Record expert time and test whether conclusions hold across scales. Replication in other domains could inform a methodological standard for AI-assisted research.
 
 ### Scope and assurance
 

@@ -10,7 +10,9 @@
       "required": {
         "nwsw.comparison.start": 1,
         "nwsw.comparison.end": 1,
-        "nwsw.report.pages": 1
+        "nwsw.report.pages": 1,
+        "nwsw.report.assigned_questions": 1,
+        "nwsw.report.followups": 1
       }
     },
     {
@@ -21,7 +23,9 @@
         "nwsw.comparison.start": 1,
         "nwsw.comparison.end": 1,
         "nwsw.report.pages": 1,
-        "ra.factory.version": 1
+        "ra.factory.version": 1,
+        "nwsw.report.assigned_questions": 1,
+        "nwsw.report.followups": 1
       }
     },
     {
@@ -41,7 +45,9 @@
       "format": "html",
       "required": {
         "nwsw.report.pages": 2,
-        "ra.factory.version": 1
+        "ra.factory.version": 1,
+        "nwsw.report.assigned_questions": 1,
+        "nwsw.report.followups": 1
       }
     },
     {
@@ -63,7 +69,9 @@
         "nwsw.report.title": 1,
         "nwsw.summary.pages": 1,
         "nwsw.sources.pages": 1,
-        "nwsw.sources.records": 1
+        "nwsw.sources.records": 1,
+        "nwsw.report.assigned_questions": 1,
+        "nwsw.report.followups": 1
       }
     },
     {
@@ -108,7 +116,9 @@
         "nwsw.sources.pages": 1,
         "ra.factory.distribution_revision": 1,
         "ra.runtime.version": 1,
-        "ra.library.revision": 1
+        "ra.library.revision": 1,
+        "nwsw.report.assigned_questions": 1,
+        "nwsw.report.followups": 1
       }
     },
     {
@@ -135,7 +145,9 @@
       "format": "html",
       "required": {
         "nwsw.report.pages": 1,
-        "nwsw.summary.pages": 1
+        "nwsw.summary.pages": 1,
+        "nwsw.report.assigned_questions": 1,
+        "nwsw.report.followups": 1
       }
     }
   ]
