@@ -7,7 +7,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="description" content="Brandon Santor is a Geo &amp; Astrospatial Researcher, software developer, Texas A&amp;M student, and Marine Corps veteran.">
+  <meta name="description" content="Brandon Santor’s research interests, software, publications and presentations in GIScience, spatial uncertainty and AI-assisted geospatial and astrospatial research.">
 
   <meta name="color-scheme" content="dark light">
 
@@ -70,23 +70,26 @@
 
 </div></div>
 
-<p class="lead">Geo &amp; Astrospatial Researcher, software developer, and Marine Corps veteran at Texas A&amp;M University.</p>
+<p class="lead">GIScience student at Texas A&amp;M University, research software developer and U.S. Marine Corps veteran.</p>
 
 </div></section><nav class="section-nav" aria-label="Page sections"><div class="wrap"><a href="#about-title">Background</a><a href="#direction-title">Research direction</a><a href="#selected-research">Research and writing</a></div></nav><section class="section wrap split" aria-labelledby="about-title">
 
     <div>
 
-<span class="eyebrow">About</span><h2 id="about-title">From tree rings to other worlds.</h2>
+<span class="eyebrow">About</span><h2 id="about-title">My research background</h2>
 
 </div>
 
     <div class="prose">
 
-      <p class="lead">I study geographic information science and technology at Texas A&amp;M University. I am also a U.S. Marine Corps veteran and research software developer.</p>
+      <p class="lead">I’m completing a B.S. in Geographic Information Science &amp; Technology at Texas A&amp;M University, with graduation expected in May 2027. I study how uncertainty in locations and dates affects the conclusions we draw from maps.</p>
 
-      <p>I independently created Tree-Ring Atlas Explorer to help researchers bring tree-growth measurements and climate records together, inspect them through maps and charts, and prepare them for analysis. Demonstrating it led to my paid research appointment. For Sylvan Lab, I built Thermal Vent Atlas Explorer to place deep-ocean vent records on maps of the seafloor and tectonic boundaries, alongside biological notes whose sources remain visible.</p>
+      <p>In <a href="project-gnss.html">The Deception Gap</a>, I compared 781 readings from three smartphones at one survey monument. In crowds of 41 or more, the iPhone 13 reported an average uncertainty of 16.7 feet. Its measured offset averaged 109.4 feet. The study showed a gap at that site, but it couldn’t isolate what caused it.</p>
+<h3>Research software for two labs</h3>
+<p>I independently built <a href="project-trae.html">Tree-Ring Atlas Explorer</a>. The prototype led to a paid research appointment in Torbenson Lab in June 2026. I sampled climate grids at tree sites, built seasonal climate series and prepared data for a manuscript I’m co-authoring with Dr. Max C. A. Torbenson.</p>
+<p>For Sylvan Lab, I built <a href="project-tvae.html">Thermal Vent Atlas Explorer</a> and delivered version 1.3.0. In version 1.4.0, I connected map selections to statistics, analysis and exports so researchers can follow the same group of vents through an investigation.</p>
 
-      <p>I lead a Texas A&amp;M student team studying New World Screwworm reports for the U.S. Department of Agriculture (USDA). I repair incomplete reporting histories, develop maps and simulations, and test geographic models against later records. The retrospective {{nwsw.comparison.start|month_day}}–{{nwsw.comparison.end|long}} comparison selected one-fifth of a four-state region that contained 51 of 56 later confirmations, while separate checks showed that the model’s county estimates and report-count formula were much weaker. I integrated those analyses and the team’s reviewed work into a {{nwsw.report.pages}}-page public-source assessment. I also created and lead COLE, which helps people compare U.S. counties against their household budget and priorities. For Mars Explorer, I lead a five-person team and built the tools that place NASA’s location records, images, and elevation measurements together in an explorable landscape.</p>
+      <h3>Research leadership</h3><p>I led an eight-person Texas A&amp;M team investigating New World Screwworm for the U.S. Department of Agriculture (USDA). I was the sole author of the <a href="project-nwsw.html">{{nwsw.report.pages}}-page assessment</a>. During the {{nwsw.comparison.start|month_day}}–{{nwsw.comparison.end|long}} retrospective test, the highest-ranked fifth of our study area contained 51 of 56 later confirmations. A simpler benchmark estimated county shares more accurately. That distinction matters when someone has to decide how precisely to target an area.</p>
 
 
 
@@ -96,17 +99,20 @@
 
 <section class="section wrap split" aria-labelledby="direction-title"><div>
 
-<span class="eyebrow">Research direction</span><h2 id="direction-title">What shaped this landscape?</h2>
+<span class="eyebrow">Research direction</span><h2 id="direction-title">What can AI make feasible?</h2>
 
 </div>
 
 <div class="prose">
 
-<p>I’m interested in how we figure out what shaped a landscape when different processes can leave similar clues. In my <a href="project-mars-hydrology.html">Mars hydrology study</a>, I compared how rain, melting ice, and groundwater might explain ancient valleys. I want to keep using maps and scientific records to understand terrain on Earth and other worlds, and to decide where to look next.</p>
+<p>I want to know which geospatial and astrospatial research methods become feasible when AI takes on work that would otherwise consume a team’s time. My interests span the whole investigation, from framing hypotheses and combining data to modeling spatial processes and communicating uncertainty.</p>
+<h3>When a different assumption reverses the result</h3><p>One example came from the screwworm assessment. With equal weights for U.S. and Mexican reports, the combined index fell 34.7% from July to September. With 91% of the weight on Mexico, the same records showed a 0.69% increase. I want to study how many such assumptions a team can test with a fixed amount of time, and how reliably it can spot the ones that change a decision.</p>
+<p>I designed <a href="project-research-architect.html">Research Architect</a> to coordinate AI assistants around a shared plan. During the investigation, researchers could carry reviewed sources, corrections and decisions across sessions. I also built the <a href="project-nwsw-workbench.html">Spatial Evidence Workbench</a> and an offline reader for the Bush School so reviewers could follow individual claims back to the evidence and rerun selected analyses.</p>
 
-<p>The Moon gave me a different question. For <a href="project-suits.html">NASA’s SUITS Challenge</a>, I proposed how a visor display could show the shape of the ground, nearby crew, and sample sites when the surface is hard to see.</p>
+<h3>Comparing explanations on other worlds</h3><p>On Mars, the question was whether rainfall or melting ice carved ancient valleys. In a <a href="project-mars-hydrology.html">review of 28 studies</a>, I found that researchers had already used valley depth to select simulations at Parana Valles. Depth couldn’t independently distinguish the two explanations. I proposed a test based on the flow needed to move sediment.</p>
+<p>I also led the five-person <a href="project-mars.html">Mars Explorer</a> team and built its spatial database and 3D terrain. For <a href="project-suits.html">NASA’s SUITS Challenge</a>, I led a student proposal for a lunar navigation display.</p>
 
-<p>I want people to understand both a result and how I reached it. I keep the original evidence available, explain the steps in plain language, and make the work easier to inspect or repeat. As a GIS consultant and instructor, I rebuilt six graduate-level workflows into 189 pages of illustrated manuals and taught the client to carry out the corrected analyses independently.</p>
+<h3>Applied GIS and teaching</h3><p>I also lead <a href="project-cole.html">Cost Of Living Explorer</a>, which helps households compare U.S. counties against their budgets. As a GIS consultant, I audited seven graduate modules and rebuilt six workflows into 189 pages of illustrated instructions. I taught a graduate student to check intermediate results and publish maps independently.</p>
 
 <div class="actions">
 
@@ -120,11 +126,14 @@
   <div><h2 id="selected-research">Selected research and writing</h2></div>
   <div class="prose">
     <ul>
-      <li><strong>Ancient Water on Mars</strong> · GEOG 434 research paper. <a href="assets/documents/mars-hydrology-geog434.pdf">Read the paper (PDF)</a></li>
-      <li><strong>The Deception Gap</strong> · GIS Days research poster. <a href="assets/screenshots/gnss-poster.webp">View the poster</a></li>
-      <li><strong>New World Screwworm</strong> · Applied research assessment. <a href="assets/documents/nwsw-executive-summary-2026-11-12.pdf">Read the {{nwsw.summary.pages}}-page executive summary (PDF)</a> · <a href="project-nwsw.html#briefing-media">Explore the full assessment</a></li>
-      <li><strong>Research Architect</strong> · Technical white paper. <a href="assets/documents/research-architect-white-paper.pdf?v=20261221-attribution">Read the white paper (PDF)</a></li>
+      <li><strong>New World Screwworm: Bias, Uncertainty, and the Geography of Reported Spread</strong> · Sole author, 2026. <a href="assets/documents/nwsw-executive-summary-2026-11-12.pdf">Read the {{nwsw.summary.pages}}-page executive summary (PDF)</a> · <a href="assets/documents/nwsw-intelligence-assessment-2026-11-12.pdf">Full assessment (PDF)</a></li>
+      <li><strong>USDA and NGA briefing</strong> · I briefed Rear Adm. Michael Schmoyer and representatives of both agencies at Texas A&amp;M GIS Days. <a href="https://drive.google.com/file/d/1ErBQ1vOL1IXCIwcVcwLzvW-x8tUrOrwe/view?usp=sharing">Watch the briefing</a></li>
+      <li><strong>Research Architect</strong> · Sole author of the technical white paper. My presentation took second place in the 2026 GIS Days undergraduate research competition. <a href="assets/documents/research-architect-white-paper.pdf?v=20261221-attribution">Read the white paper (PDF)</a></li>
+      <li><strong>The Deception Gap</strong> · First place, 2026 GIS Days undergraduate poster competition. <a href="https://drive.google.com/file/d/18ya-uP-auj2tgV-RlcutufrEinzti0BP/view?usp=sharing">View the poster (PDF)</a></li>
+      <li><strong>Competing Hydrologic Formation Pathways for Noachian Valley Networks on Mars</strong> · GEOG 434 literature review. <a href="assets/documents/mars-hydrology-geog434.pdf">Read the paper (PDF)</a></li>
     </ul>
+    <h3>Media coverage</h3>
+    <p>Kevin Matyi interviewed me for <a href="https://artsci.tamu.edu/news/2026/12/texas-am-university-stands-together-against-new-world-screwworm.html">Texas A&amp;M University Stands Together Against New World Screwworm</a>, published by the College of Arts and Sciences on December 16, 2026.</p>
   </div>
 </section>
 

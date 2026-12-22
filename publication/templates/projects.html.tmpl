@@ -7,7 +7,7 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="description" content="Brandon Santor’s research and software projects on Earth, Mars, and the Moon.">
+  <meta name="description" content="Explore Brandon Santor’s research in spatial uncertainty, AI-assisted research, planetary GIS, climate data and scientific software.">
 
   <meta name="color-scheme" content="dark light">
 
@@ -66,11 +66,11 @@
 
 <div class="page-title-row"><div>
 
-<span class="eyebrow">Selected work</span><h1>Research and software for Earth, Mars, and the Moon.</h1>
+<span class="eyebrow">Selected work</span><h1>Geospatial and astrospatial research</h1>
 
 </div></div>
 
-<p class="lead">See the research I lead and the software I build. Each project explains the problem, what I did, what the work achieved, and what is still in progress.</p>
+<p class="lead">I build scientific software, lead research teams and study how AI can help us compare competing explanations for spatial patterns. Explore the data, methods and limits of each project.</p>
 
 </div></section><nav class="section-nav" aria-label="Page sections"><div class="wrap"><a href="#featured-title">Flagship research</a><a href="#more-projects-title">Project directory</a></div></nav><section class="section wrap" aria-label="Featured project"><article class="featured-project" aria-labelledby="featured-title">
 
@@ -78,53 +78,55 @@
 
         <span class="eyebrow">01 / Featured · Research leadership, mapping &amp; software</span>
 
-        <h2 id="featured-title">Explore the New World Screwworm Project</h2>
+        <h2 id="featured-title">Mapping New World Screwworm</h2>
 
-        <p>I lead a Texas A&amp;M student team studying New World Screwworm, a parasitic fly that affects livestock, for the U.S. Department of Agriculture (USDA). I repaired incomplete records, recovered 2,629 missing dates, connected livestock and transport data to geography, and built maps, simulations, and model tests. In the retrospective comparison for {{nwsw.comparison.start|month_day}}–{{nwsw.comparison.end|long}}, a map built from earlier U.S. confirmations selected one-fifth of a four-state region that contained 51 of 56 later confirmations. I also documented where the same model failed, then integrated my analyses and the team’s reviewed work into a {{nwsw.report.pages}}-page public-source assessment.</p>
+        <p>I led an eight-person Texas A&amp;M team and was the sole author of a {{nwsw.report.pages}}-page intelligence assessment for the U.S. Department of Agriculture. We studied how gaps in reporting affect the apparent spread of New World Screwworm, a parasitic fly that affects livestock.</p>
+        <p>I recovered 2,629 missing outbreak-start dates. To see how uncertain locations affected the mapped patterns, I ran 866 million Monte Carlo map realizations across 748 combinations of probability distributions and map grids.</p>
+        <p>In a retrospective test covering {{nwsw.comparison.start|month_day}}–{{nwsw.comparison.end|long}}, the highest-ranked fifth of the four-state study area contained 51 of 56 later confirmations. A simpler benchmark did better at estimating each county’s share.</p>
 
-        <ul class="tags" aria-label="Research strengths"><li class="tag">Research leadership</li><li class="tag">Spatial data engineering</li><li class="tag">Source reconciliation</li><li class="tag">Reproducible GIS builds</li></ul><div class="actions"><a class="button" href="project-nwsw.html">Read the New World Screwworm case study</a></div>
+        <ul class="tags" aria-label="Research strengths"><li class="tag">Research leadership</li><li class="tag">Spatial data engineering</li><li class="tag">Spatial uncertainty</li><li class="tag">Reproducible GIS builds</li></ul><div class="actions"><a class="button" href="project-nwsw.html">Read the New World Screwworm case study</a></div>
 
       </div>
 
-      <figure class="featured-media"><a href="project-nwsw.html" aria-label="Explore New World Screwworm research and completed outputs"><img src="assets/evidence/nwsw-precision.png" width="1680" height="1080" loading="lazy" decoding="async" alt="Completed NWSW numerical experiment: sampling error fell below the preset precision target at four million runs per comparison."></a><figcaption>I ran 64 million trials to check when random sampling stopped adding too much noise to our comparisons of uncertain report locations. This tested the calculation’s precision, not the accuracy of a real detection site.</figcaption></figure></article>
+      <figure class="featured-media"><a href="project-nwsw.html" aria-label="Explore New World Screwworm research and completed outputs"><img src="assets/evidence/nwsw-precision.png" width="1680" height="1080" loading="lazy" decoding="async" alt="Completed NWSW numerical experiment: sampling error fell below the preset precision target at four million runs per comparison."></a><figcaption>In a separate precision test, I ran 64 million trials across 16 comparisons. At four million trials per comparison, sampling error fell below the target. The actual locations remained uncertain.</figcaption></figure></article>
 
 </section><section class="section wrap" aria-labelledby="more-projects-title"><div class="section-head"><h2 id="more-projects-title">More projects</h2></div>
 
 <div class="project-grid"><a class="project-card" href="project-research-architect.html"><span class="card-art card-art--screenshot card-art--icon" aria-hidden="true"><img src="assets/icons/research-architect.webp" width="512" height="512" loading="lazy" decoding="async" alt=""><span>02 / Research Architect</span></span><span class="eyebrow">PhalAInx framework · Creator &amp; system designer</span><h3>Research Architect (RA)</h3>
 <p class="card-award"><strong>2nd Place</strong> &middot; Research Presentation &middot; GIS Days 2026</p>
-<p>I built a framework that turns a team’s agreed research plan into an AI assistant kit for each member. It preserves sources and decisions, records initial assessments before comparing answers, and shares accepted findings through a Library. I used it to establish the New World Screwworm team’s coordination system.</p><span class="card-link">Explore the framework</span></a><a class="project-card" href="project-mars.html"><span class="card-art card-art--screenshot" aria-hidden="true"><img src="assets/screenshots/mars-rocknest-thumb.webp" width="720" height="346" loading="lazy" decoding="async" alt=""><span>03 / Mars Explorer</span></span><span class="eyebrow">Planetary GIS · Project lead</span><h3>Mars Explorer</h3>
+<p>I designed and deployed a Python framework that turns research plans into assignments for AI assistants. In a repeated-context test, my method reduced prompt length by 84.57% and reconstructed the selected source text exactly. Version {{ra.factory.version}} is a development preview.</p><span class="card-link">Explore the framework</span></a><a class="project-card" href="project-mars.html"><span class="card-art card-art--screenshot" aria-hidden="true"><img src="assets/screenshots/mars-rocknest-thumb.webp" width="720" height="346" loading="lazy" decoding="async" alt=""><span>03 / Mars Explorer</span></span><span class="eyebrow">Planetary GIS · Project lead</span><h3>Mars Explorer</h3>
 
-<p>I lead a five-person team and built the tools that put NASA’s position records, images, and elevation measurements together. Visitors can explore selected Martian terrain, look around rover panoramas, inspect scientific records, and browse 200 images in the public browser edition or downloadable Windows application, both released as version 1.0.0.</p>
+<p>I led a five-person team and built a 41-table PostGIS database and FastAPI service linking 41 Curiosity stations to mission records. At Rocknest, I aligned 1 m elevation samples with 0.25 m imagery to build 3D terrain. We released version 1.0.0 for browsers and Windows.</p>
 
 <span class="card-link">Explore the project</span></a>
 <a class="project-card" href="project-mars-hydrology.html">
   <span class="card-art card-art--screenshot" aria-hidden="true"><img src="assets/mars-hydrology/mars-express-valleys.webp" width="1660" height="610" loading="lazy" decoding="async" alt=""></span>
   <span class="eyebrow">Planetary hydrology · GEOG 434 research paper</span>
   <h3>Ancient Water on Mars</h3>
-  <p>I compared 28 published studies to see whether ancient Martian valleys can tell us where the water that carved them came from.</p>
+  <p>I reviewed 28 studies of Martian valley networks and identified a limit on how researchers could distinguish rainfall from meltwater at Parana Valles. I proposed an independent test based on sediment transport.</p>
   <span class="card-link">Read the case study</span>
 </a>
 <a class="project-card" href="project-trae.html"><span class="card-art card-art--screenshot" aria-hidden="true"><img src="assets/screenshots/trae-workspace-thumb-20261018.webp" width="720" height="405" loading="lazy" decoding="async" alt=""><span>04 / Tree-Ring Atlas Explorer</span></span><span class="eyebrow">Research software · Creator &amp; developer</span><h3>Tree-Ring Atlas Explorer</h3>
 
-<p>I independently built TRAE to help researchers inspect tree-growth records alongside climate data and prepare them for analysis. Demonstrating it led to my paid appointment in Torbenson Lab, where I use it to organize study data and prepare summaries for a co-authored manuscript in preparation.</p>
+<p>I built TRAE 1.0.0 to compare tree growth with climate records. I added seasonal climate tools and an optional local AI assistant that checks metadata suggestions against source files. The prototype led to a paid appointment in Torbenson Lab, where I’m co-authoring a manuscript.</p>
 
 <span class="card-link">Explore the project</span></a><a class="project-card" href="project-tvae.html"><span class="card-art card-art--screenshot" aria-hidden="true"><img src="assets/screenshots/tvae-atlas-thumb.webp" width="720" height="321" loading="lazy" decoding="async" alt=""><span>05 / Thermal Vent Atlas Explorer</span></span><span class="eyebrow">Online and offline vent atlas · Creator &amp; developer</span><h3>Thermal Vent Atlas Explorer</h3>
 
-<p>I independently built and delivered an atlas for Sylvan Lab that places deep-ocean vents on seafloor and tectonic maps. Researchers can compare sites, add their own records and notes, and save or export an investigation with its sources. Overview maps also work offline.</p>
+<p>I delivered version 1.3.0 to Sylvan Lab with 721 InterRidge records and 20 local East Pacific Rise records. I built offline maps and a Python tool to sample NetCDF grids. In 1.4.0, I linked map selections to statistics, analysis and exports.</p>
 
 <span class="card-link">Explore the project</span></a><a class="project-card" href="project-high-command.html"><div class="card-art card-art--screenshot" aria-hidden="true"><img src="assets/screenshots/hc-command-deck-20261018.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><span>06 / High Command</span></div><span class="eyebrow">PhalAInx software · Alpha testing</span><h3>High Command (HC)</h3><p>I built a Windows workspace that keeps projects, AI conversations, and tasks together and recovers work after interruptions. A test build connects Codex, Google Antigravity, and Grok. I also demonstrated reviewed handoffs and tested communication and task completion with one to four assistants on the same research assignment, preserving their reports and complete conversations. High Command remains a private alpha.</p><span class="card-link">Explore High Command</span></a><a class="project-card" href="project-studio-architect.html">
   <span class="card-art card-art--screenshot card-art--icon" aria-hidden="true"><img src="assets/studio-architect/icon.png" width="1254" height="1254" loading="lazy" decoding="async" alt=""></span>
   <span class="eyebrow">PhalAInx · Supervised Windows preview</span><h3>Studio Architect</h3>
   <p>I built a workflow for assigning game and software work to AI specialists, checking whether their changes fit together, and carrying reviewed lessons into later assignments.</p><span class="card-link">Explore Studio Architect</span>
 </a>
-<a class="project-card" href="project-nwsw-workbench.html"><div class="card-art card-art--screenshot" aria-hidden="true"><img src="assets/screenshots/workbench-usb-start.webp" width="1240" height="530" alt="" loading="lazy" decoding="async"><span>07 / Spatial Evidence Workbench</span></div><span class="eyebrow">Bush School USB edition</span><h3>Spatial Evidence Workbench</h3><p>I built a USB edition for the Bush School with an offline assessment reader, interactive maps, tools for rerunning selected analyses, and a Research Architect workflow for AI assistants.</p><span class="card-link">Explore the USB handoff</span></a><a class="project-card" href="project-cole.html"><span class="card-art card-art--screenshot" aria-hidden="true"><img src="assets/screenshots/cole-web-1-0-20261023.png" width="1440" height="1000" loading="lazy" decoding="async" alt=""><span>08 / COLE &middot; Cost Of Living Explorer</span></span><span class="eyebrow">Project lead · Decision support</span><h3>COLE · Cost Of Living Explorer</h3>
+<a class="project-card" href="project-nwsw-workbench.html"><div class="card-art card-art--screenshot" aria-hidden="true"><img src="assets/screenshots/workbench-usb-start.webp" width="1240" height="530" alt="" loading="lazy" decoding="async"><span>07 / Spatial Evidence Workbench</span></div><span class="eyebrow">Bush School USB edition</span><h3>Spatial Evidence Workbench</h3><p>I built a PostGIS and FastAPI workbench and a separate offline reader for the Bush School. Reviewers can explore 11 assigned questions and five follow-ups, trace 53 claims to evidence and rerun selected analyses. I documented methods for 80 results and flagged four with partial documentation.</p><span class="card-link">Explore the USB handoff</span></a><a class="project-card" href="project-cole.html"><span class="card-art card-art--screenshot" aria-hidden="true"><img src="assets/screenshots/cole-web-1-0-20261023.png" width="1440" height="1000" loading="lazy" decoding="async" alt=""><span>08 / COLE &middot; Cost Of Living Explorer</span></span><span class="eyebrow">Project lead · Decision support</span><h3>COLE · Cost Of Living Explorer</h3>
 
 <p>I created and lead COLE, which helps people compare counties using a household budget and priorities such as climate, jobs, and outdoor space. I integrated contributors’ features, led repairs to outdoor-space data across 3,143 counties, and released version 1.0.1 for web and Windows.</p>
 
 <span class="card-link">Explore the project</span></a><a class="project-card" href="project-gnss.html"><span class="card-art card-art--screenshot" aria-hidden="true"><img src="assets/screenshots/gnss-poster-thumb.webp" width="720" height="540" loading="lazy" decoding="async" alt=""><span>09 / Smartphone GNSS Error</span></span><span class="eyebrow">Field research · Smartphone satellite positioning</span><h3>Smartphone GNSS Error</h3>
 <p class="card-award"><strong>1st Place</strong> &middot; Poster Competition &middot; GIS Days 2026</p>
 
-<p>I independently expanded a class study, more than doubled the field collection, and analyzed 781 smartphone readings. I compared measured location offsets with the uncertainty shown by each phone and developed the updated research poster.</p>
+<p>I expanded a class study to 781 readings from three smartphones at one survey monument. In crowds of 41 or more, the iPhone 13 averaged 109.4 feet of offset while reporting 16.7 feet of uncertainty. I used regression to account for phone and weather differences.</p>
 
 <span class="card-link">Explore the project</span></a>
 
