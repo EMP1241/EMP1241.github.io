@@ -12,6 +12,7 @@ from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,6 +137,7 @@ def read_source():
         'researcher_title': one(document, lambda n: classed(n, 'brand-meta')).text(),
         'summary': one(document, lambda n: n.tag == 'p' and classed(n, 'resume-summary')).text(),
         'jobs': jobs,
+        'outputs': one(resume, lambda n: n.attrs.get('id') == 'research-outputs').direct('p'),
         'projects': projects,
         'education': [article_data(n) for n in sections['Education'].direct('article')],
         'honors': honor_rows,
@@ -177,12 +179,24 @@ def build(output, data):
         if item['meta']:
             flow.append(p(item['meta'], 'meta'))
         flow += [Paragraph(escape(plain(text)), styles['bullet'], bulletText='-') for text in item['bullets']]
-        flow.append(Spacer(1, 5))
+        flow.append(Spacer(1, 3))
         return KeepTogether(flow) if keep else flow
 
     contact = '<link href="mailto:' + escape(data['email'], quote=True) + '" color="#500000">' + escape(data['email']) + '</link> | <link href="https://emp1241.github.io" color="#500000">emp1241.github.io</link>'
     story = [p('BRANDON SANTOR', 'name'), p(data['subtitle'].upper(), 'subtitle'), Paragraph(contact, styles['meta']), p(data['summary']), p('RESEARCH & PROFESSIONAL EXPERIENCE', 'section')]
     story += [record(item) for item in data['jobs']]
+    story.append(p('SELECTED RESEARCH OUTPUTS', 'section'))
+    for row in data['outputs']:
+        parts = []
+        for child in row.children:
+            if isinstance(child, str):
+                parts.append(escape(plain(child)))
+            elif child.tag == 'a':
+                url = urljoin('https://emp1241.github.io/', child.attrs['href'])
+                parts.append(f'<link href="{escape(url, quote=True)}" color="#500000"><b>{escape(plain(child.text()))}</b></link>')
+            else:
+                raise ValueError(f'Unexpected research output element: {child.tag}')
+        story.append(Paragraph(' '.join(parts), styles['small']))
     story += [PageBreak(), p('SELECTED SOFTWARE & RESEARCH', 'section')]
     projects = data['projects']
     project_rows = [[record(projects[i], keep=False), record(projects[i + 1], keep=False) if i + 1 < len(projects) else '']

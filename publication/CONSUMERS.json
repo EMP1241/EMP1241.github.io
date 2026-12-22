@@ -39,7 +39,8 @@
       "template": "publication/templates/resume.html.tmpl",
       "format": "html",
       "required": {
-        "nwsw.report.pages": 2
+        "nwsw.report.pages": 2,
+        "ra.factory.version": 1
       }
     },
     {
