@@ -69,7 +69,7 @@
     <div>
       <span class="eyebrow">Bush School USB edition</span>
       <h1>Spatial Evidence Workbench</h1>
-      <p class="lead">I built this USB edition for the Bush School so reviewers could read my New World Screwworm assessment, explore the interactive maps offline, and rerun selected analyses with the right software. I also put a Research Architect workflow on the drive so reviewers can use an AI assistant to find evidence and help reproduce a result.</p>
+      <p class="lead">I built a PostGIS and FastAPI research workbench that preserves source versions, flags duplicate identifiers and leaves ambiguous geographic matches unresolved. I created a separate offline edition for the Bush School so reviewers could read my New World Screwworm assessment, explore the interactive maps offline, and rerun selected analyses with the right software. I also put a Research Architect workflow on the drive so reviewers can use an AI assistant to find evidence and help reproduce a result.</p>
       <ul class="tags" aria-label="Project features" data-project-tags>
         <li class="tag">Offline browser reader</li>
         <li class="tag">Interactive maps</li>
@@ -124,15 +124,16 @@
   <div class="project-content case-layout">
     <div class="prose">
       <h2>One file starts the review.</h2>
-      <p>A reviewer might have time for the executive summary or want to check one particular claim. I wanted both people to be able to start using the USB as soon as they plugged it in. I put <strong>START HERE.html</strong> at the top of the drive. It opens the Workbench reader in a browser without an account, installation, or internet connection. A reviewer can read the executive summary, jump to one of the eleven research questions, or browse the 169-page assessment by its printed page numbers.</p>
-      <p>I brought the figures and recorded briefing into the same reader so someone coming from the presentation can find a marked segment and open the relevant part of the assessment.</p>
+      <p>A reviewer might have time for the executive summary or want to check one particular claim. I wanted both people to be able to start using the USB as soon as they plugged it in. I put <strong>START HERE.html</strong> at the top of the drive. It opens the Workbench reader in a browser without an account, installation, or internet connection. A reviewer can read the executive summary, choose among 11 assigned questions and five follow-up analyses, or browse the 169-page assessment by its printed page numbers.</p>
+      <p>The five follow-ups cover assumptions, bias and uncertainty, effects on results, missing reports and the weight assigned to each country’s data. I brought the figures and recorded briefing into the same reader so someone coming from the presentation can find a marked segment and open the relevant part of the assessment.</p>
 
       <h2 id="follow-evidence">From a claim to its sources</h2>
       <p>I connected the assessment’s numbered citations to <strong>Evidence by reference</strong>. A reviewer can see which pages use a source, read the notes on it, and open the saved copy when one is available. I also built a <strong>Claims &amp; evidence</strong> view for someone who starts with a conclusion and wants to see what supports it and how far it can be taken.</p>
       <p>I also built the <strong>Source files</strong> catalog for someone who already has a document and wants to know whether it is the same copy I used. They can search by name or file type, or use a file fingerprint to identify a renamed copy.</p>
 
       <h2 id="interactive-maps">Explore the maps offline</h2>
-      <p>I put the map viewers and the files they draw from on the USB. A reader can open a map beside the assessment, zoom in to see a smaller area, or switch off a layer to see what it adds. Maps with a time control let a reviewer bring up another date for the same area.</p>
+      <p>After the assessment, I added a municipality map and a separate review of three responses released by Mexico’s animal health agency, SENASICA, on November 25. The records document surveillance activity and detections at livestock checkpoints. They do not establish how completely each municipality was surveyed.</p>
+      <p>The USB provides 19 links to interactive maps. I included the viewers and the data they need to work offline. A reader can open a map beside the assessment, zoom in to see a smaller area, or switch off a layer to see what it adds. Maps with a time control let a reviewer bring up another date for the same area.</p>
       <div data-image-set data-gallery-title="Offline map viewer">
         <figure class="app-screenshot" data-image-frame>
           <a href="assets/screenshots/workbench-usb-map-detail.webp" data-lightbox aria-label="Enlarge the Offline map viewer screenshot"><img src="assets/screenshots/workbench-usb-map-detail.webp" width="1208" height="1043" loading="lazy" decoding="async" alt="The USB’s map viewer shows Mexico and Guatemala with waterways, a scale bar, and controls for layers, dates, and zoom."></a>
@@ -141,7 +142,7 @@
       </div>
 
       <h2 id="technical-handoff">Rerun a result from the Workbench</h2>
-      <p>I built <strong>Trace &amp; Reproduce</strong> so a reviewer can start with a figure, table, or report page and find the files and settings behind it. For supported results, the Workbench gives them the code, inputs, and instructions to rerun the work locally. The computation uses the software that method requires. The saved output gives the reviewer something to compare their new result against, and the reader flags missing files or older versions.</p>
+      <p>I built <strong>Trace &amp; Reproduce</strong> so a reviewer can start with a figure, table, or report page and find the files and settings behind it. The reader connects 53 claims to evidence and provides 104 links to results. Only some results support a local rerun. For those, the Workbench gives reviewers the code, inputs, and instructions to rerun the work locally. The computation uses the software that method requires. The saved output gives the reviewer something to compare their new result against, and the reader flags missing files or older versions.</p>
       <p>I kept the original files and saved output together and provided instructions for running a working copy. A reviewer can keep the saved result in view while checking what the new run produced.</p>
       <div data-image-set data-gallery-title="Trace &amp; Reproduce">
         <figure class="app-screenshot" data-image-frame>
